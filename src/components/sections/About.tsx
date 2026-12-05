@@ -15,7 +15,7 @@ const facts = [
 export function About() {
   return (
     <Section id="about">
-      <SectionHeader label="03 — About" title={<>Hi, I&apos;m {profile.nickname}.</>} />
+      <SectionHeader label="04 — About" title={<>Hi, I&apos;m {profile.nickname}.</>} />
 
       <div className="grid grid-cols-12 gap-x-4 gap-y-16 md:gap-x-6">
         <Reveal className="col-span-12 flex flex-col gap-8 lg:col-span-6">
@@ -24,8 +24,8 @@ export function About() {
             trust and use.
           </p>
           <p data-reveal className="max-w-[54ch] text-lg leading-relaxed text-muted">
-            At UBE Group I built an ELT platform that brought data retrieval down from about ten minutes to a few
-            seconds. At CP Axtra I learnt the cloud side with Databricks, PySpark and Azure.
+            At UBE Group I built an ELT platform that brought data retrieval down from about ten minutes to around a
+            second. At CP Axtra I built scheduled ETL jobs on Databricks and Tencent WeData with PySpark and SQL.
           </p>
         </Reveal>
 

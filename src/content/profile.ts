@@ -33,11 +33,39 @@ export const profile = {
   },
 } as const;
 
+/** "In 30 seconds" — the recruiter summary right under the hero. */
+export const glance = [
+  {
+    label: "Looking for",
+    value: "Data Engineering co-op",
+    detail: "May – Jul 2027 · Bangkok · on-site or hybrid",
+    accent: false,
+  },
+  {
+    label: "Experience",
+    value: "2 data engineering internships",
+    detail: "UBE Group (2026) · CP Axtra (2025)",
+    accent: false,
+  },
+  {
+    label: "Strongest at",
+    value: "ELT pipelines & warehousing",
+    detail: "SQL · Python · dbt · Airflow · Spark / Databricks",
+    accent: false,
+  },
+  {
+    label: "Proof",
+    value: "600× faster data retrieval",
+    detail: "At UBE: ~10 minutes down to 0.1–3 seconds",
+    accent: true,
+  },
+] as const;
+
 /** Big numbers for the About section. Every figure comes from real work. */
 export const stats = [
   { key: "internships", value: "2", label: "Data engineering internships", detail: "UBE Group · CP Axtra" },
   { key: "records_processed", value: "700K+", label: "Complaint records processed", detail: "City Issue Breach Predictor" },
-  { key: "query_latency", value: "0.1–3 s", label: "Data retrieval, down from ~10 min", detail: "UBE warehouse & marts" },
+  { key: "query_latency", value: "600×", label: "Faster data retrieval (10 min → 0.1–3 s)", detail: "UBE warehouse & marts" },
   { key: "models_compared", value: "5", label: "ML models trained & compared", detail: "SLA breach prediction" },
 ] as const;
 

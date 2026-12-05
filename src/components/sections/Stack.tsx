@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ToolIcon } from "@/components/ui/ToolIcon";
 import { categories, stack } from "@/content/stack";
 
 /** Skills: a slow ticker of every tool, then the same tools grouped to scan. */
@@ -39,9 +40,14 @@ export function Stack() {
                   .map((s) => (
                     <li
                       key={s.name}
-                      className="flex items-baseline justify-between gap-4 border-b border-line/70 py-2.5 last:border-b-0"
+                      className="group flex items-center justify-between gap-4 border-b border-line/70 py-2.5 last:border-b-0"
                     >
-                      <span className="text-lg font-light tracking-[-0.02em]">{s.name}</span>
+                      <span className="flex items-center gap-3 text-lg font-light tracking-[-0.02em]">
+                        <span className="text-muted transition-colors duration-300 group-hover:text-accent">
+                          <ToolIcon name={s.name} className="size-[1.1rem]" />
+                        </span>
+                        {s.name}
+                      </span>
                       <span className="text-right text-xs text-muted">{s.usedIn.join(" · ")}</span>
                     </li>
                   ))}

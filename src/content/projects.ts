@@ -36,7 +36,7 @@ export const projects: Project[] = [
     period: "May – Jul 2026",
     role: "Data Engineer Intern",
     stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Docker"],
-    metric: { value: "10 min → 3 s", label: "data retrieval" },
+    metric: { value: "600× faster", label: "data retrieval" },
     repo: "https://github.com/RuNoBi/elt-infra-bootstrap",
     repoNote:
       "The public repository contains only the infrastructure and setup layer. Business logic, production pipelines, company data, credentials and internal configuration are intentionally excluded for confidentiality.",

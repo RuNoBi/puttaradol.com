@@ -9,8 +9,8 @@ import { profile } from "@/content/profile";
 
 const items = [
   { id: "work", label: "Work" },
-  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
   { id: "stack", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
@@ -37,7 +37,11 @@ export function Nav() {
     const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id);
+          // Leaving the highlighted section (e.g. back up to the hero) clears it.
+          else setActive((a) => (a === e.target.id ? null : a));
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );

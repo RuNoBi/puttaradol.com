@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Plus } from "@/components/ui/icons";
-import { Tag } from "@/components/ui/Tag";
+import { ToolTag } from "@/components/ui/ToolIcon";
 import type { Role } from "@/content/experience";
 
 /** Roles as an accordion log. The latest role starts open. */
@@ -74,7 +74,7 @@ export function ExperienceList({ roles }: { roles: Role[] }) {
                     <div className="col-span-12 flex flex-col gap-5 md:col-span-3">
                       <div className="flex flex-wrap gap-1.5">
                         {r.tools.map((t) => (
-                          <Tag key={t}>{t}</Tag>
+                          <ToolTag key={t} name={t} />
                         ))}
                       </div>
                       {r.project && (

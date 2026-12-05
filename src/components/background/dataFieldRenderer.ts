@@ -34,8 +34,8 @@ export function createDataField(
     uMouse: { value: new Vector2(-9999, -9999) },
     uMouseOn: { value: 0 },
     uClick: { value: new Vector3(0, 0, -1) },
-    uBg: { value: srgb("#0e1012") },
-    uLine: { value: srgb("#e6e9ec") },
+    uBg: { value: srgb("#14171a") },
+    uLine: { value: srgb("#eceef0") },
     uAccent: { value: srgb("#62d2c0") },
     uVis: { value: 1 },
   };

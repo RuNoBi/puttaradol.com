@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { ArrowLeft, ArrowUpRight, GitHub } from "@/components/ui/icons";
-import { Tag } from "@/components/ui/Tag";
-import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
+import { ToolTag } from "@/components/ui/ToolIcon";
+import { ProjectStory } from "@/components/story/ProjectStory";
 import { getProject, projects } from "@/content/projects";
+import { stories } from "@/content/stories";
 
 // Unknown slugs fall through to notFound() below (dynamicParams isn't
 // available with cacheComponents).
@@ -44,7 +45,8 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="mx-auto max-w-[1600px] px-[var(--gutter)] pt-28 md:pt-36">
+    <article className="mx-auto max-w-[1600px] pt-28 md:pt-36">
+      <div className="px-[var(--gutter)]">
       {/* Header */}
       <Link href="/#work" className="group mb-14 inline-flex items-center gap-2 text-sm text-muted hover:text-text">
         <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
@@ -80,51 +82,16 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         ))}
       </Reveal>
 
-      {/* Results */}
-      <Reveal className="mt-24 grid grid-cols-1 gap-10 md:mt-32 md:grid-cols-3">
-        {p.results.map((r) => (
-          <div key={r.label} data-reveal className="border-t border-line pt-5">
-            <p className="tnum text-[clamp(2rem,4vw,3.5rem)] leading-none font-extralight tracking-[-0.05em] text-accent">
-              {r.value}
-            </p>
-            <p className="mt-3 text-muted">{r.label}</p>
-          </div>
-        ))}
-      </Reveal>
+    </div>
 
-      {/* Story */}
-      <div className="mt-28 flex flex-col gap-20 md:mt-40">
-        {[
-          ["Overview", p.overview],
-          ["The problem", p.problem],
-        ].map(([label, text]) => (
-          <Reveal key={label} className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-4">
-            <h2 data-reveal className="col-span-12 text-label tracking-[0.22em] uppercase text-muted md:col-span-3">
-              {label}
-            </h2>
-            <p
-              data-reveal
-              className="col-span-12 max-w-[38ch] text-[clamp(1.4rem,2.6vw,2.3rem)] leading-[1.2] font-light tracking-[-0.03em] md:col-span-9"
-            >
-              {text}
-            </p>
-          </Reveal>
-        ))}
+      {/* The story, slide by slide */}
+      <div className="mt-24 md:mt-32">
+        <ProjectStory slides={stories[p.slug].slides} />
       </div>
 
-      {/* Architecture */}
-      <section className="mt-28 md:mt-40">
-        <div className="mb-10 flex items-center justify-between border-t border-line pt-4 text-label tracking-[0.22em] uppercase text-muted">
-          <span>Architecture</span>
-          <span>data flow →</span>
-        </div>
-        <Reveal stagger={0.1} className="rounded-[2rem] border border-line bg-surface/60 p-6 md:p-10">
-          <ArchitectureDiagram stages={p.architecture} />
-        </Reveal>
-      </section>
-
+      <div className="px-[var(--gutter)]">
       {/* What I built */}
-      <section className="mt-28 grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-8 md:mt-40">
+      <section className="mt-16 grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-8 md:mt-40">
         <h2 className="col-span-12 text-label tracking-[0.22em] uppercase text-muted md:col-span-3">What I built</h2>
         <Reveal as="ol" className="col-span-12 border-t border-line md:col-span-9">
           {p.built.map((b, i) => (
@@ -160,7 +127,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         <div className="col-span-12 flex flex-col gap-10 md:col-span-9">
           <div className="flex flex-wrap gap-2">
             {p.stack.map((s) => (
-              <Tag key={s}>{s}</Tag>
+              <ToolTag key={s} name={s} />
             ))}
           </div>
           {p.repo && (
@@ -193,6 +160,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
           </span>
         </span>
       </Link>
+      </div>
     </article>
   );
 }

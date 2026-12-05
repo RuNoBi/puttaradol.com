@@ -5,8 +5,10 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { TextRoll } from "@/components/motion/TextRoll";
 import { ArrowRight } from "@/components/ui/icons";
-import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
+import { ActivateOnView } from "@/components/story/ActivateOnView";
+import { StoryVisual } from "@/components/story/StoryVisual";
 import type { Project } from "@/content/projects";
+import { stories } from "@/content/stories";
 
 /**
  * The work, presented like a car maker's model line-up: the page goes dark,
@@ -43,17 +45,8 @@ export function Showroom({ projects }: { projects: Project[] }) {
           },
         });
 
-        // Inside each panel: the big number drifts and the content rises in.
+        // Inside each panel the content rises in.
         panels.forEach((panel) => {
-          gsap.fromTo(
-            panel.querySelector("[data-ghost]"),
-            { xPercent: 18 },
-            {
-              xPercent: -18,
-              ease: "none",
-              scrollTrigger: { trigger: panel, containerAnimation: tween, start: "left right", end: "right left", scrub: true },
-            },
-          );
           gsap.from(panel.querySelectorAll("[data-rise]"), {
             y: 40,
             autoAlpha: 0,
@@ -96,16 +89,6 @@ export function Showroom({ projects }: { projects: Project[] }) {
               data-panel
               className="relative flex shrink-0 items-center overflow-hidden border-t border-line px-[var(--gutter)] py-20 lg:h-full lg:w-[92vw] lg:border-t-0 lg:border-l lg:py-0"
             >
-              {/* Giant outlined model number */}
-              <span
-                data-ghost
-                aria-hidden
-                className="tnum pointer-events-none absolute -right-[4vw] -bottom-[6vw] text-[44vw] leading-none font-light tracking-[-0.06em] text-transparent select-none lg:text-[34vw]"
-                style={{ WebkitTextStroke: "1px var(--line)" }}
-              >
-                0{i + 1}
-              </span>
-
               <div className="relative grid w-full grid-cols-12 items-center gap-x-6 gap-y-14">
                 <div className="col-span-12 flex flex-col gap-8 lg:col-span-5">
                   <p data-rise className="eyebrow">
@@ -149,7 +132,7 @@ export function Showroom({ projects }: { projects: Project[] }) {
                   </div>
                 </div>
 
-                {/* "Product shot": the architecture under a soft spotlight */}
+                {/* "Product shot": the project's key slide under a soft spotlight */}
                 <div data-rise className="relative col-span-12 lg:col-span-7">
                   <div
                     aria-hidden
@@ -159,10 +142,21 @@ export function Showroom({ projects }: { projects: Project[] }) {
                         "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent)",
                     }}
                   />
-                  <div className="relative rounded-[2rem] border border-line bg-surface/60 p-6 md:p-10">
-                    <p className="mb-8 text-label tracking-[0.22em] text-muted uppercase">Architecture · data flow</p>
-                    <ArchitectureDiagram stages={p.architecture} vertical />
-                  </div>
+                  {(() => {
+                    const story = stories[p.slug];
+                    const slide = story.slides[story.cover];
+                    return (
+                      <ActivateOnView className="relative flex flex-col gap-4">
+                        <StoryVisual visual={slide.visual} />
+                        <p className="flex items-center justify-between gap-4 px-1 text-xs text-muted">
+                          <span>
+                            <span className="text-text">{slide.title}</span> — {story.slides.length} slides in the case
+                          </span>
+                          <span className="hidden sm:inline">Illustration</span>
+                        </p>
+                      </ActivateOnView>
+                    );
+                  })()}
                 </div>
               </div>
             </article>

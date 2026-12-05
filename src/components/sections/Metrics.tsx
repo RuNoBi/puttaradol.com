@@ -8,7 +8,7 @@ import { stats } from "@/content/profile";
 export function Metrics() {
   return (
     <Section id="specs">
-      <SectionHeader label="02 — By the numbers" title="Measured, not claimed." />
+      <SectionHeader label="03 — By the numbers" title="Measured, not claimed." />
 
       <Reveal stagger={0.1} className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (

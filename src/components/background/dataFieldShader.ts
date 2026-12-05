@@ -89,7 +89,7 @@ export const contourFrag = /* glsl */ `
 
     // Terrain height: two octaves of slowly evolving noise.
     vec2 p = vec2(px.x, px.y - uScroll * 0.25) / 620.0;
-    float t = uTime * 0.03;
+    float t = uTime * 0.02;
     float h = snoise(vec3(p, t)) * 0.72 + snoise(vec3(p * 2.3 + 11.7, t * 1.7)) * 0.28;
 
     // Cursor raises a hill; clicks send a ring outward.
@@ -106,7 +106,7 @@ export const contourFrag = /* glsl */ `
     }
 
     // Anti-aliased contour lines with constant ~1px width.
-    float bands = h * 8.0;
+    float bands = h * 4.5;   // few, wide-spaced lines: calm, not busy
     float fw = max(fwidth(bands), 1e-4);
     float dist = abs(fract(bands - 0.5) - 0.5) / fw;
     float line = 1.0 - smoothstep(0.0, 1.1, dist);
@@ -118,14 +118,16 @@ export const contourFrag = /* glsl */ `
     float appear = smoothstep(fromCentre - 0.25, fromCentre, uIntro);
 
     float near = exp(-d2 / (300.0 * 300.0)) * uMouseOn;
-    float alpha = (mix(0.06, 0.12, major) + near * 0.4 + ripple * 0.5) * line * appear;
+    // Keep the text column clean: lines fade out behind the copy on the left
+    // and toward the bottom, so they only frame the page.
+    float quiet = mix(0.25, 1.0, smoothstep(0.3, 0.85, px.x / res.x)) * smoothstep(0.0, 0.45, px.y / res.y);
+    float alpha = (mix(0.035, 0.07, major) * quiet + near * 0.22 + ripple * 0.3) * line * appear;
     vec3 lineCol = mix(uLine, uAccent, clamp(near * 1.2 + ripple, 0.0, 1.0));
 
     vec3 col = uBg;
     // A faint wash of accent on the "peaks" and under the cursor.
-    col = mix(col, uAccent, (0.03 * smoothstep(0.3, 0.95, h) + 0.05 * near) * appear);
+    col = mix(col, uAccent, (0.015 * smoothstep(0.3, 0.95, h) + 0.035 * near) * appear);
     col = mix(col, lineCol, alpha);
-    col += (hash21(gl_FragCoord.xy + fract(uTime * 7.0) * 100.0) - 0.5) * 0.012;
 
     // Transparent outside the hero so the page colour (ivory or the dark
     // showroom) shows through. Premultiplied alpha.

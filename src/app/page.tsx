@@ -1,6 +1,7 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
+import { Glance } from "@/components/sections/Glance";
 import { Hero } from "@/components/sections/Hero";
 import { Pipeline } from "@/components/sections/Pipeline";
 import { Showroom } from "@/components/sections/Showroom";
@@ -12,13 +13,14 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Glance />
       <div id="work">
         <Showroom projects={projects} />
       </div>
+      <Experience />
       <Metrics />
       <About />
       <Pipeline />
-      <Experience />
       <Stack />
       <Contact />
     </>
