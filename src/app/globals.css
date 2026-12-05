@@ -392,6 +392,104 @@ body {
   }
 }
 
+
+/* ── Organisation marks (experience + education) ──────────────── */
+/* Company logos sit on a small white tile (their artwork assumes white).
+   They pop in when revealed, lift on hover and catch a light sweep. */
+.logo-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.15rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent);
+  transition:
+    transform 0.7s var(--ease-out-expo),
+    box-shadow 0.7s var(--ease-out-expo);
+}
+.logo-tile::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.group:hover .logo-tile {
+  transform: translateY(-3px) rotate(-4deg) scale(1.06);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 14px 30px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.group:hover .logo-tile::after {
+  transform: translateX(120%);
+  transition: transform 0.9s var(--ease-lux);
+}
+
+/* Chula seal: a soft pink halo that breathes, a slow float, and a lift on hover. */
+.edu-seal::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(219, 90, 139, 0.32), transparent);
+  animation: seal-breathe 5s ease-in-out infinite;
+}
+.edu-seal img {
+  animation: seal-float 6s ease-in-out infinite;
+  transition:
+    transform 0.8s var(--ease-out-expo),
+    filter 0.8s var(--ease-out-expo);
+}
+.edu-card {
+  transition: border-color 0.6s ease;
+}
+.edu-card:hover {
+  border-color: rgba(219, 90, 139, 0.35);
+}
+.edu-card:hover .edu-seal img {
+  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 6px 18px rgba(219, 90, 139, 0.45));
+}
+@keyframes seal-breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+@keyframes seal-float {
+  50% {
+    translate: 0 -4px;
+  }
+}
+/* Pop-in once the row is revealed (Reveal fades [data-reveal] in). */
+/* Uses the individual scale/rotate properties so hover transforms still work. */
+@keyframes mark-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -12deg;
+  }
+}
+.logo-tile,
+.edu-seal {
+  animation: mark-pop 0.9s var(--ease-out-expo) both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-tile,
+  .edu-seal,
+  .edu-seal::before,
+  .edu-seal img {
+    animation: none;
+  }
+  .logo-tile::after {
+    display: none;
+  }
+}
+
 /* ── Print: the résumé page becomes a clean black-on-white A4 ──── */
 @media print {
   @page {

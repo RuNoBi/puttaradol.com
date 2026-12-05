@@ -10,6 +10,7 @@ export type Role = {
   points: string[];
   tools: string[];
   project?: string; // slug of a related case study
+  logo?: string; // path under /public
 };
 
 export const experience: Role[] = [
@@ -29,6 +30,7 @@ export const experience: Role[] = [
     ],
     tools: ["SQL", "Airbyte", "PostgreSQL", "dbt", "Airflow", "MS SQL Server", "Docker"],
     project: "ube-elt-platform",
+    logo: "/logos/ube.png",
   },
   {
     company: "CP Axtra",
@@ -45,6 +47,7 @@ export const experience: Role[] = [
     ],
     tools: ["Python", "SQL", "PySpark", "Databricks", "Delta Lake", "Tencent WeData", "Azure Data Factory"],
     project: "retail-etl-azure-databricks",
+    logo: "/logos/cp-axtra.png",
   },
 ];
 
@@ -54,6 +57,7 @@ export const education = {
   field: "Computer Engineering & Digital Technology (CEDT)",
   period: "2024 – 2027",
   note: "Year 3",
+  logo: "/logos/chula.png",
 };
 
 export const certifications = [

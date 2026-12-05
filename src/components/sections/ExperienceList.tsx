@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -23,14 +24,21 @@ export function ExperienceList({ roles }: { roles: Role[] }) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="group grid w-full grid-cols-12 items-baseline gap-x-4 md:gap-x-6 gap-y-2 py-8 text-left md:py-10"
+              className="group grid w-full grid-cols-12 items-center gap-x-4 md:gap-x-6 gap-y-2 py-8 text-left md:py-10"
             >
               <span className="tnum col-span-12 text-label tracking-[0.22em] text-muted uppercase md:col-span-2">{r.period}</span>
-              <span className="col-span-10 flex flex-col gap-1 md:col-span-6">
-                <span className="text-[clamp(1.8rem,3.4vw,3.25rem)] leading-[1] font-light tracking-[-0.045em] transition-colors duration-500 group-hover:text-accent">
-                  {r.company}
+              <span className="col-span-10 flex items-center gap-4 md:col-span-6 md:gap-6">
+                {r.logo && (
+                  <span className="logo-tile size-14 shrink-0 md:size-[4.5rem]">
+                    <Image src={r.logo} alt={`${r.company} logo`} width={96} height={96} className="size-full object-contain" />
+                  </span>
+                )}
+                <span className="flex flex-col gap-1">
+                  <span className="text-[clamp(1.8rem,3.4vw,3.25rem)] leading-[1] font-light tracking-[-0.045em] transition-colors duration-500 group-hover:text-accent">
+                    {r.company}
+                  </span>
+                  <span className="text-muted">{r.title}</span>
                 </span>
-                <span className="text-muted">{r.title}</span>
               </span>
               <span className="col-span-12 hidden text-sm text-muted md:col-span-3 md:block">
                 {r.location}

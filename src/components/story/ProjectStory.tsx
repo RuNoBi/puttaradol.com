@@ -60,8 +60,8 @@ export function ProjectStory({ slides }: { slides: Slide[] }) {
             // Each slide owns an equal slice of the pinned scroll; it rests at
             // the middle of its slice.
             // eslint-disable-next-line prefer-const -- assigned below, read lazily
-            let st: ScrollTrigger;
-            const pos = (k: number) => st.start + ((k + 0.5) / n) * (st.end - st.start);
+            let st: ScrollTrigger | undefined;
+            const pos = (k: number) => (st ? st.start + ((k + 0.5) / n) * (st.end - st.start) : window.scrollY);
             let moving = false;
             let lastStep = 0;
             const go = (k: number, duration = 0.9) => {
@@ -89,8 +89,10 @@ export function ProjectStory({ slides }: { slides: Slide[] }) {
                 gsap.set(el.querySelector("[data-bar]"), { scaleX: (current + 1) / n });
               },
               // Arriving from either side lands exactly on the first or last slide.
-              onEnter: () => go(0, 0.7),
-              onEnterBack: () => go(n - 1, 0.7),
+              // (These can fire during create() when the page opens already
+              // scrolled — e.g. a client navigation — before `st` is assigned.)
+              onEnter: () => st && go(0, 0.7),
+              onEnterBack: () => st && go(n - 1, 0.7),
             });
 
             // While the deck is on screen, one wheel gesture or key press moves
@@ -98,7 +100,7 @@ export function ProjectStory({ slides }: { slides: Slide[] }) {
             // swallowed, so a flick can't skip slides.
             let lastWheel = 0;
             const step = (dir: number, e: Event) => {
-              if (!st.isActive) return;
+              if (!st?.isActive) return;
               const next = current + dir;
               if (next < 0 || next > n - 1) return; // let the page continue past the deck
               e.preventDefault();
