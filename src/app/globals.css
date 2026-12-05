@@ -490,6 +490,76 @@ body {
   }
 }
 
+/* GPAX: slides in digit by digit when the education card is hovered. */
+.edu-grade > * {
+  opacity: 0;
+  transform: translateX(14px);
+  filter: blur(6px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s var(--ease-out-expo),
+    filter 0.6s ease;
+}
+.edu-grade-value {
+  color: #e8799f;
+  display: inline-flex;
+  overflow: hidden;
+}
+.edu-grade-value > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.edu-card:is(:hover, :focus-visible, :focus-within) .edu-grade > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.edu-card:is(:hover, :focus-visible, :focus-within) .edu-grade-value > span {
+  transform: none;
+  transition-delay: calc(var(--i) * 60ms + 120ms);
+}
+
+/* Certificates: a paper preview lifts out of the row. */
+.cert-preview {
+  padding: 0.5rem;
+  border-radius: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(16px) rotate(2deg) scale(0.92);
+  transform-origin: 85% 100%;
+  filter: blur(4px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s var(--ease-out-expo),
+    filter 0.4s ease;
+}
+.cert:is(:hover, :focus) .cert-preview {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+@media (hover: none) {
+  /* Touch: the grade is simply shown; certificates open on tap (focus). */
+  .edu-grade > *,
+  .edu-grade-value > span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edu-grade > *,
+  .edu-grade-value > span,
+  .cert-preview {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 /* ── Print: the résumé page becomes a clean black-on-white A4 ──── */
 @media print {
   @page {

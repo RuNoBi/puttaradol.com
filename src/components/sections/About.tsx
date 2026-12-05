@@ -20,7 +20,7 @@ export function About() {
       <div className="grid grid-cols-12 gap-x-4 gap-y-16 md:gap-x-6">
         <Reveal className="col-span-12 flex flex-col gap-8 lg:col-span-6">
           <p data-reveal className="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-[1.25] font-light tracking-[-0.03em]">
-            I&apos;m a data engineering student who enjoys turning messy, scattered data into something people can
+            I&apos;m a computer engineering student who builds data pipelines — turning messy, scattered data into something people can
             trust and use.
           </p>
           <p data-reveal className="max-w-[54ch] text-lg leading-relaxed text-muted">

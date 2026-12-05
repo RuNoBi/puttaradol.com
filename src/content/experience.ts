@@ -58,6 +58,7 @@ export const education = {
   period: "2024 – 2027",
   note: "Year 3",
   logo: "/logos/chula.png",
+  gpax: "3.06",
 };
 
 export const certifications = [
@@ -65,10 +66,17 @@ export const certifications = [
     name: "Certificate of Internship — Data Engineering",
     issuer: "UBE Group (Thailand)",
     date: "Jul 2026",
+    image: "/certificates/ube-internship.jpg",
+    width: 1100,
+    height: 756,
   },
   {
     name: "Business Intelligence Technology Trainee Program",
     issuer: "CP Axtra",
     date: "Aug 2025",
+    // Cropped to the certifying paragraph (no signatures or contact details).
+    image: "/certificates/cp-axtra-trainee.jpg",
+    width: 1000,
+    height: 495,
   },
 ];
