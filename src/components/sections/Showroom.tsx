@@ -75,8 +75,8 @@ export function Showroom({ projects }: { projects: Project[] }) {
               I&apos;ve built.
             </h2>
             <p className="mt-10 max-w-[34ch] text-lg leading-relaxed text-muted">
-              Five projects, one at a time — from a production ELT platform to cloud pipelines, a model that
-              predicts SLA breaches and a batch + streaming market-data platform.
+              Five projects, one at a time — from a production ELT platform and a live batch + streaming
+              market-data platform to a model that predicts SLA breaches and cloud pipelines.
             </p>
             <p className="mt-12 hidden items-center gap-4 text-label tracking-[0.22em] text-muted uppercase lg:flex">
               Keep scrolling <span className="h-px w-16 bg-accent" />
@@ -120,6 +120,23 @@ export function Showroom({ projects }: { projects: Project[] }) {
                   </dl>
 
                   <div data-rise className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                    {p.live && (
+                      <a
+                        href={p.live.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-3 rounded-full bg-accent py-3 pr-3 pl-5 text-sm font-medium text-bg transition-colors duration-500 hover:bg-text"
+                      >
+                        <span className="relative flex size-2">
+                          <span className="absolute inset-0 animate-ping rounded-full bg-bg/60 motion-reduce:hidden" />
+                          <span className="relative size-2 rounded-full bg-bg" />
+                        </span>
+                        <TextRoll>Open live dashboard</TextRoll>
+                        <span className="flex size-7 items-center justify-center rounded-full bg-bg/15 transition-transform duration-500 ease-lux group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                          ↗
+                        </span>
+                      </a>
+                    )}
                     <Link
                       href={`/work/${p.slug}`}
                       className="group inline-flex items-center gap-3 rounded-full border border-text/25 py-3 pr-3 pl-6 text-sm transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-bg"
@@ -129,20 +146,6 @@ export function Showroom({ projects }: { projects: Project[] }) {
                         <ArrowRight className="size-3" />
                       </span>
                     </Link>
-                    {p.live && (
-                      <a
-                        href={p.live.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
-                      >
-                        <span className="size-1.5 rounded-full bg-accent" />
-                        Live dashboard
-                        <span aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                          ↗
-                        </span>
-                      </a>
-                    )}
                   </div>
                 </div>
 
@@ -159,15 +162,46 @@ export function Showroom({ projects }: { projects: Project[] }) {
                   {(() => {
                     const story = stories[p.slug];
                     const slide = story.slides[story.cover];
+                    const caption = (
+                      <p className="flex items-center justify-between gap-4 px-1 text-xs text-muted">
+                        <span>
+                          <span className="text-text">{slide.title}</span> — {story.slides.length} slides in the case
+                        </span>
+                        <span className="hidden sm:inline">
+                          {p.live ? "Real data · click to open the dashboard" : slide.visual.type === "candles" ? "Real data" : "Illustration"}
+                        </span>
+                      </p>
+                    );
+                    if (!p.live) {
+                      return (
+                        <ActivateOnView className="relative flex flex-col gap-4">
+                          <StoryVisual visual={slide.visual} />
+                          {caption}
+                        </ActivateOnView>
+                      );
+                    }
+                    // Live projects: the whole frame opens the dashboard.
                     return (
                       <ActivateOnView className="relative flex flex-col gap-4">
-                        <StoryVisual visual={slide.visual} />
-                        <p className="flex items-center justify-between gap-4 px-1 text-xs text-muted">
-                          <span>
-                            <span className="text-text">{slide.title}</span> — {story.slides.length} slides in the case
+                        <a
+                          href={p.live.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${p.live.label} (opens in a new tab)`}
+                          className="group relative block rounded-[1.5rem] outline-none transition-transform duration-700 ease-lux hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          <StoryVisual visual={slide.visual} />
+                          <span className="pointer-events-none absolute top-3.5 right-4 hidden items-center xl:inline-flex gap-2 rounded-full border border-accent/40 bg-bg/70 px-3 py-1.5 text-[0.7rem] tracking-[0.12em] text-accent uppercase backdrop-blur transition-colors duration-500 group-hover:bg-accent group-hover:text-bg">
+                            <span className="size-1.5 rounded-full bg-current" />
+                            Live dashboard ↗
                           </span>
-                          <span className="hidden sm:inline">{slide.visual.type === "candles" ? "Real data" : "Illustration"}</span>
-                        </p>
+                          <span className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[1.5rem] bg-bg/0 opacity-0 transition-all duration-500 group-hover:bg-bg/55 group-hover:opacity-100 group-focus-visible:bg-bg/55 group-focus-visible:opacity-100">
+                            <span className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg shadow-2xl">
+                              Open the live dashboard <span aria-hidden>↗</span>
+                            </span>
+                          </span>
+                        </a>
+                        {caption}
                       </ActivateOnView>
                     );
                   })()}
