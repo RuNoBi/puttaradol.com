@@ -145,6 +145,40 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         </Reveal>
       </section>
 
+      {/* Key decisions */}
+      {p.decisions && (
+        <section className="mt-28 grid grid-cols-12 gap-x-4 gap-y-8 md:mt-40 md:gap-x-6">
+          <div className="col-span-12 flex flex-col gap-3 md:col-span-3">
+            <h2 className="text-label tracking-[0.22em] uppercase text-muted">Key decisions</h2>
+            <p className="max-w-[24ch] text-sm text-muted">The trade-offs, each written up as a decision record.</p>
+          </div>
+          <Reveal as="ol" className="col-span-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:col-span-9 lg:grid-cols-2">
+            {p.decisions.map((d, i) => (
+              <li key={d.title} data-reveal className="flex flex-col gap-4 bg-bg p-6 md:p-8">
+                <span className="tnum text-label tracking-[0.22em] text-accent uppercase">Decision 0{i + 1}</span>
+                <h3 className="text-xl leading-snug font-light tracking-[-0.02em] md:text-2xl">{d.title}</h3>
+                <p className="leading-relaxed">{d.chose}</p>
+                <p className="text-sm leading-relaxed text-muted">
+                  <span className="text-text/70">Instead of: </span>
+                  {d.over}
+                </p>
+                {d.url && (
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-auto inline-flex w-fit items-center gap-2 pt-2 text-sm text-muted transition-colors hover:text-accent"
+                  >
+                    Read the decision record
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </li>
+            ))}
+          </Reveal>
+        </section>
+      )}
+
       {/* Engineering practices */}
       {p.practices && (
         <section className="mt-28 grid grid-cols-12 gap-x-4 gap-y-8 md:mt-40 md:gap-x-6">
@@ -196,11 +230,43 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               )}
+              {p.docs && (
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
+                  {p.docs.map((d) => (
+                    <li key={d.url}>
+                      <a
+                        href={d.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                      >
+                        {d.label}
+                        <ArrowUpRight className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {p.repoNote && <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{p.repoNote}</p>}
             </div>
           )}
         </div>
       </section>
+
+      {/* What's next for the project */}
+      {p.nextSteps && (
+        <section className="mt-28 grid grid-cols-12 gap-x-4 gap-y-8 md:mt-40 md:gap-x-6">
+          <h2 className="col-span-12 text-label tracking-[0.22em] uppercase text-muted md:col-span-3">What&apos;s next</h2>
+          <Reveal as="ul" className="col-span-12 border-t border-line md:col-span-9">
+            {p.nextSteps.map((n) => (
+              <li key={n} data-reveal className="flex gap-4 border-b border-line py-5 leading-relaxed">
+                <span className="mt-3 h-px w-5 shrink-0 bg-text/40" />
+                <span>{n}</span>
+              </li>
+            ))}
+          </Reveal>
+        </section>
+      )}
 
       {/* Next */}
       <Link href={`/work/${next.slug}`} className="group mt-32 mb-16 block border-t border-line pt-6 md:mt-48">

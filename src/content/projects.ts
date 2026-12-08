@@ -28,6 +28,12 @@ export type Project = {
   practices?: string[];
   results: { value: string; label: string }[];
   architecture: DiagramStage[];
+  /** Trade-offs worth explaining, each backed by a written decision record. */
+  decisions?: { title: string; chose: string; over: string; url?: string }[];
+  /** Project documentation beyond the README. */
+  docs?: { label: string; url: string }[];
+  /** What comes next, stated plainly. */
+  nextSteps?: string[];
 };
 
 export const projects: Project[] = [
@@ -142,6 +148,42 @@ export const projects: Project[] = [
       { value: "~50 ms", label: "Median latency, exchange to lake buffer" },
       { value: "29 tests", label: "dbt data tests, passing on DuckDB and BigQuery" },
       { value: "22 → 6 GB", label: "Query cost per build after pruning" },
+    ],
+    decisions: [
+      {
+        title: "A free warehouse without DML",
+        chose: "BigQuery sandbox with one raw table per month or day, reloaded whole (idempotent without MERGE) and pruned through a view.",
+        over: "Partitioned tables with MERGE, which need a billing account.",
+        url: "https://github.com/RuNoBi/tickstream/blob/main/docs/adr/0001-bigquery-sandbox-sharded-tables.md",
+      },
+      {
+        title: "One dbt project, two engines",
+        chose: "DuckDB over the local lake for development and CI, BigQuery in production; engine differences live in macros.",
+        over: "Two copies of the SQL, or BigQuery for every test run.",
+        url: "https://github.com/RuNoBi/tickstream/blob/main/docs/adr/0002-one-dbt-project-two-engines.md",
+      },
+      {
+        title: "At-least-once stream, exactly-once results",
+        chose: "Commit Kafka offsets only after a Parquet file is written, then deduplicate on (symbol, trade id) in the warehouse.",
+        over: "Committing first, which loses data on a crash.",
+        url: "https://github.com/RuNoBi/tickstream/blob/main/docs/adr/0003-at-least-once-stream-idempotent-files.md",
+      },
+      {
+        title: "A batch that doesn't need my laptop",
+        chose: "The daily batch on GitHub Actions as a least-privilege service account; it publishes its own status for this page.",
+        over: "An always-on scheduler host, which costs money.",
+        url: "https://github.com/RuNoBi/tickstream/blob/main/docs/adr/0004-daily-batch-on-github-actions.md",
+      },
+    ],
+    docs: [
+      { label: "dbt docs and lineage", url: "https://runobi.github.io/tickstream/" },
+      { label: "Architecture decision records", url: "https://github.com/RuNoBi/tickstream/tree/main/docs/adr" },
+      { label: "Runbook", url: "https://github.com/RuNoBi/tickstream/blob/main/docs/runbook.md" },
+    ],
+    nextSteps: [
+      "Run the stream on an always-on host, so the live data has no gaps when my machine is off.",
+      "A schema registry and a dead-letter topic for the stream, and consumer lag on the dashboard.",
+      "Reconcile one-minute bars built from the live stream against the exchange's own candles, and report the match rate.",
     ],
     architecture: [
       {
