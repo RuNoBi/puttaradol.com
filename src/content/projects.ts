@@ -197,7 +197,7 @@ export const projects: Project[] = [
   {
     slug: "tickstream",
     title: "Tickstream: Crypto Market Data Platform",
-    short: "Six years of minute-level prices and a live trade stream for 20 crypto markets — batch and streaming, from lake to warehouse to dashboard.",
+    short: "Six years of minute-level prices and a live trade stream for 20 crypto markets, priced in USD and baht — batch and streaming, from lake to warehouse to dashboard.",
     kind: "Batch + streaming platform",
     context: "Personal project",
     period: "Dec 2026 — ongoing",
@@ -226,7 +226,8 @@ export const projects: Project[] = [
       "A streaming pipeline: Binance WebSocket → Kafka (Redpanda, 6 partitions, keyed by symbol) → a micro-batch sink that writes Parquet and commits offsets only after each write.",
       "dbt models from staging to marts — hourly and daily candles, returns, 30-day volatility, drawdown, correlation with Bitcoin — with 29 data tests, run on DuckDB locally and on BigQuery in production.",
       "Airflow 3 DAGs: a daily batch (land → load → build → freshness check) that runs end to end in 48 seconds on BigQuery, and an hourly build of the stream models.",
-      "A Streamlit dashboard for market overview, candles, drawdown, Bitcoin correlation and stream health.",
+      "A third source with its own rules: the Bank of Thailand API for daily USD/THB — fetched a month per request (the API's 31-day limit), merged into the warehouse, and carried over weekends and Thai holidays so every crypto day has a baht price.",
+      "A public Streamlit dashboard, in USDT or THB, for market overview, candles, drawdown, Bitcoin correlation and stream health.",
       "Terraform for the BigQuery layers and least-privilege service accounts, and CI that lints, unit-tests, runs dbt end to end on a data slice and validates the Terraform.",
     ],
     practices: [
@@ -249,6 +250,7 @@ export const projects: Project[] = [
         nodes: [
           { name: "Binance archives", note: "monthly + daily" },
           { name: "Binance WebSocket", note: "live trades" },
+          { name: "Bank of Thailand API", note: "USD/THB" },
         ],
       },
       {

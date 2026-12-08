@@ -431,12 +431,12 @@ export const stories: Record<string, Story> = {
       {
         label: "Architecture",
         title: "Batch and streaming, into one warehouse.",
-        body: "History comes from Binance's public archives; live trades come through a WebSocket into Kafka. Both land as Parquet, then dbt models them in BigQuery. Airflow schedules every step.",
+        body: "History comes from Binance's public archives, live trades through a WebSocket into Kafka, and the baht rate from the Bank of Thailand API. All land as Parquet, then dbt models them in BigQuery. Airflow schedules every step.",
         visual: {
           type: "flow",
           title: "Architecture",
           nodes: [
-            { name: "Archives + WebSocket", note: "sources" },
+            { name: "Binance + BOT API", note: "sources" },
             { name: "Kafka", note: "live trades" },
             { name: "Parquet lake", note: "bronze" },
             { name: "BigQuery + dbt", note: "staging → marts" },
