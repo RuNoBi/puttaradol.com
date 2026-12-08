@@ -236,8 +236,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
                     <li key={d.url}>
                       <a
                         href={d.url}
-                        target="_blank"
-                        rel="noreferrer"
+                        {...(d.url.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                         className="group inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
                       >
                         {d.label}

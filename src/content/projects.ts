@@ -179,6 +179,7 @@ export const projects: Project[] = [
       { label: "dbt docs and lineage", url: "https://runobi.github.io/tickstream/" },
       { label: "Architecture decision records", url: "https://github.com/RuNoBi/tickstream/tree/main/docs/adr" },
       { label: "Runbook", url: "https://github.com/RuNoBi/tickstream/blob/main/docs/runbook.md" },
+      { label: "Write-up: 62M rows on BigQuery's free tier", url: "/writing/62m-rows-on-bigquery-free-tier" },
     ],
     nextSteps: [
       "Run the stream on an always-on host, so the live data has no gaps when my machine is off.",
