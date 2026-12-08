@@ -186,13 +186,16 @@ export async function createAsciiPortrait(
     renderer.render(asciiScene, camera);
   }
 
+  // 30 fps is plenty for a 14 Hz glyph flicker and a slow scan line, and halves the
+  // GPU and main-thread cost (most noticeable on phones and in Lighthouse).
+  const FRAME_MS = 1000 / 30;
   function frame(now: number) {
     raf = requestAnimationFrame(frame);
-    if (!visible) return;
+    if (!visible || now - prev < FRAME_MS - 2) return;
     const dt = Math.min((now - prev) / 1000, 0.05);
     prev = now;
     const t = Math.max(0, (now - start) / 1000);
-    const k = dt * 60; // normalise to 60fps
+    const k = dt * 60; // per-frame amounts are tuned for 60 fps; scale by elapsed time
 
     asciiMat.uniforms.uTime.value = t;
     asciiMat.uniforms.uIntro.value = Math.min(1, t / 1.6);
