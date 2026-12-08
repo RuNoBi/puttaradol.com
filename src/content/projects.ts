@@ -117,7 +117,7 @@ export const projects: Project[] = [
       "An async backfill that downloads and SHA-256-verifies 1,398 monthly archives — 62.2M one-minute candles for 20 markets — in 4.3 minutes, idempotent and resumable.",
       "A streaming pipeline: Binance WebSocket → Kafka (Redpanda, 6 partitions, keyed by symbol) → a micro-batch sink that writes Parquet and commits offsets only after each write.",
       "dbt models from staging to marts — hourly and daily candles, returns, 30-day volatility, drawdown, correlation with Bitcoin — with 29 data tests, run on DuckDB locally and on BigQuery in production.",
-      "Airflow 3 DAGs: a daily batch (land → load → build → freshness check) that runs end to end in 48 seconds on BigQuery, and an hourly build of the stream models.",
+      "Airflow 3 DAGs: a daily batch (land → load → build → freshness check) that runs end to end in 48 seconds on BigQuery, and an hourly job that loads the live stream into BigQuery and rebuilds its models.",
       "A third source with its own rules: the Bank of Thailand API for daily USD/THB — fetched a month per request (the API's 31-day limit), merged into the warehouse, and carried over weekends and Thai holidays so every crypto day has a baht price.",
       "A public Streamlit dashboard, in USDT or THB, for market overview, candles, drawdown, Bitcoin correlation and stream health.",
       "Terraform for the BigQuery layers and least-privilege service accounts, and CI that lints, unit-tests, runs dbt end to end on a data slice and validates the Terraform.",

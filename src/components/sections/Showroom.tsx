@@ -8,6 +8,8 @@ import { ArrowRight } from "@/components/ui/icons";
 import { ActivateOnView } from "@/components/story/ActivateOnView";
 import { StoryVisual } from "@/components/story/StoryVisual";
 import type { Project } from "@/content/projects";
+import type { PipelineStatus as Status } from "@/lib/pipeline-status";
+import { PipelineStatus } from "@/components/ui/PipelineStatus";
 import { stories } from "@/content/stories";
 
 /**
@@ -15,7 +17,7 @@ import { stories } from "@/content/stories";
  * the section pins, and each project slides in on its own screen. Mobile and
  * reduced-motion users get the same panels stacked vertically.
  */
-export function Showroom({ projects }: { projects: Project[] }) {
+export function Showroom({ projects, status = null }: { projects: Project[]; status?: Status | null }) {
   const root = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
 
@@ -147,6 +149,7 @@ export function Showroom({ projects }: { projects: Project[] }) {
                       </span>
                     </Link>
                   </div>
+                  {p.live && <PipelineStatus status={status} className="-mt-2" />}
                 </div>
 
                 {/* "Product shot": the project's key slide under a soft spotlight */}

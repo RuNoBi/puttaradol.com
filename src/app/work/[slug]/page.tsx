@@ -9,6 +9,8 @@ import { ToolTag } from "@/components/ui/ToolIcon";
 import { ProjectStory } from "@/components/story/ProjectStory";
 import { getProject, projects } from "@/content/projects";
 import { stories } from "@/content/stories";
+import { PipelineStatus } from "@/components/ui/PipelineStatus";
+import { getPipelineStatus } from "@/lib/pipeline-status";
 
 // Unknown slugs fall through to notFound() below (dynamicParams isn't
 // available with cacheComponents).
@@ -43,6 +45,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   if (index < 0) notFound();
   const p = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const status = p.live ? await getPipelineStatus() : null;
 
   return (
     <article className="mx-auto max-w-[1600px] pt-28 md:pt-36">
@@ -82,6 +85,11 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
             <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </a>
+      )}
+      {p.live && status && (
+        <div className="mt-5">
+          <PipelineStatus status={status} />
+        </div>
       )}
 
       {/* Meta */}

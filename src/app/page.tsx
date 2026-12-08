@@ -8,14 +8,16 @@ import { Showroom } from "@/components/sections/Showroom";
 import { Metrics } from "@/components/sections/Metrics";
 import { Stack } from "@/components/sections/Stack";
 import { projects } from "@/content/projects";
+import { getPipelineStatus } from "@/lib/pipeline-status";
 
-export default function Home() {
+export default async function Home() {
+  const status = await getPipelineStatus();
   return (
     <>
       <Hero />
       <Glance />
       <div id="work">
-        <Showroom projects={projects} />
+        <Showroom projects={projects} status={status} />
       </div>
       <Experience />
       <Metrics />
