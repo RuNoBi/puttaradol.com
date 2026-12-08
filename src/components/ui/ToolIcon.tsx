@@ -6,7 +6,7 @@ import { brandPaths } from "./brandPaths";
  * Inherits the text colour, so it stays quiet until hovered.
  */
 
-type Glyph = "database" | "cloud" | "chart" | "tree" | "text" | "layers" | "catalog" | "transform";
+type Glyph = "database" | "cloud" | "chart" | "tree" | "text" | "layers" | "catalog" | "transform" | "stream" | "check";
 
 // Outline glyphs on a 24px grid (stroke = currentColor).
 const glyphs: Record<Glyph, string> = {
@@ -18,6 +18,8 @@ const glyphs: Record<Glyph, string> = {
   layers: "m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5",
   catalog: "M5 4h11l3 3v13H5zM9 10h6m-6 4h6m-6 4h3",
   transform: "M4 7h13m0 0-3-3m3 3-3 3M20 17H7m0 0 3-3m-3 3 3 3",
+  stream: "M3 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3",
+  check: "M4 4h16v16H4zM8 12l3 3 5-6",
 };
 
 const lookup: Record<string, { brand: string } | { glyph: Glyph }> = {
@@ -48,6 +50,13 @@ const lookup: Record<string, { brand: string } | { glyph: Glyph }> = {
   xgboost: { glyph: "tree" },
   "lightgbm / xgboost": { glyph: "tree" },
   "tf-idf": { glyph: "text" },
+  "apache kafka": { glyph: "stream" },
+  kafka: { glyph: "stream" },
+  bigquery: { glyph: "database" },
+  duckdb: { glyph: "database" },
+  terraform: { glyph: "cloud" },
+  streamlit: { glyph: "chart" },
+  "github actions": { glyph: "check" },
 };
 
 export function ToolIcon({ name, className = "size-3.5" }: { name: string; className?: string }) {

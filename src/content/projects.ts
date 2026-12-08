@@ -192,6 +192,86 @@ export const projects: Project[] = [
       { label: "Segment", nodes: [{ name: "VIP / Loyal / Normal" }] },
     ],
   },
+  {
+    slug: "tickstream",
+    title: "Tickstream: Crypto Market Data Platform",
+    short: "Six years of minute-level prices and a live trade stream for 20 crypto markets — batch and streaming, from lake to warehouse to dashboard.",
+    kind: "Batch + streaming platform",
+    context: "Personal project",
+    period: "Dec 2026 — ongoing",
+    role: "Design and build, end to end",
+    stack: [
+      "Python",
+      "Apache Kafka",
+      "BigQuery",
+      "dbt",
+      "Apache Airflow",
+      "DuckDB",
+      "Terraform",
+      "Docker",
+      "Streamlit",
+      "GitHub Actions",
+    ],
+    metric: { value: "62M rows", label: "of market data" },
+    repo: "https://github.com/RuNoBi/tickstream",
+    overview:
+      "A data platform for crypto market data. A batch pipeline backfills six years of one-minute candles from Binance's public archives; a streaming pipeline captures every live trade through Kafka. Both land in a Parquet lake, are modelled with dbt in BigQuery, scheduled by Airflow and served to a dashboard.",
+    problem:
+      "Market data arrives two ways at once — years of history in thousands of archive files, and a live feed that never stops. I wanted one platform that handles both reliably, can be rerun safely at any point, and tells me when the data is wrong.",
+    built: [
+      "An async backfill that downloads and SHA-256-verifies 1,398 monthly archives — 62.2M one-minute candles for 20 markets — in 4.3 minutes, idempotent and resumable.",
+      "A streaming pipeline: Binance WebSocket → Kafka (Redpanda, 6 partitions, keyed by symbol) → a micro-batch sink that writes Parquet and commits offsets only after each write.",
+      "dbt models from staging to marts — hourly and daily candles, returns, 30-day volatility, drawdown, correlation with Bitcoin — with 29 data tests, run on DuckDB locally and on BigQuery in production.",
+      "Airflow 3 DAGs: a daily batch (land → load → build → freshness check) that runs end to end in 48 seconds on BigQuery, and an hourly build of the stream models.",
+      "A Streamlit dashboard for market overview, candles, drawdown, Bitcoin correlation and stream health.",
+      "Terraform for the BigQuery layers and least-privilege service accounts, and CI that lints, unit-tests, runs dbt end to end on a data slice and validates the Terraform.",
+    ],
+    practices: [
+      "Idempotent by construction: every archive maps to one Parquet path and every warehouse shard is reloaded whole, so any step can simply be rerun.",
+      "At-least-once streaming, exactly-once results: Kafka offsets are committed only after a file is written, and the warehouse deduplicates on (symbol, trade id).",
+      "One set of SQL, two engines: engine differences live in small dbt macros, so the same models run on DuckDB in CI and on BigQuery in production.",
+      "Bugs found by measuring: a stream drifting 8 s behind (gzip on the event loop, now ~50 ms) and days cut at UTC+7 (now pinned to UTC).",
+      "Production on a zero-cost budget: built for the BigQuery sandbox — sharded raw tables instead of DML, and query cost per build cut from 22 GB to 6 GB.",
+      "Every change goes through GitHub Actions: lint, unit tests, an end-to-end dbt build and terraform validate.",
+    ],
+    results: [
+      { value: "62.2M", label: "One-minute candles, 20 markets, Jan 2021 to today" },
+      { value: "~50 ms", label: "Median latency, exchange to lake buffer" },
+      { value: "29 tests", label: "dbt data tests, passing on DuckDB and BigQuery" },
+      { value: "22 → 6 GB", label: "Query cost per build after pruning" },
+    ],
+    architecture: [
+      {
+        label: "Sources",
+        nodes: [
+          { name: "Binance archives", note: "monthly + daily" },
+          { name: "Binance WebSocket", note: "live trades" },
+        ],
+      },
+      {
+        label: "Ingest",
+        nodes: [
+          { name: "Async backfill", note: "checksum-verified" },
+          { name: "Apache Kafka", note: "Redpanda · 6 partitions" },
+        ],
+      },
+      { label: "Lake", nodes: [{ name: "Parquet", note: "bronze klines · trades" }] },
+      {
+        label: "Warehouse",
+        nodes: [
+          { name: "BigQuery", note: "raw → staging → marts" },
+          { name: "dbt", note: "29 tests" },
+        ],
+      },
+      {
+        label: "Serve",
+        nodes: [
+          { name: "Dashboard", note: "Streamlit" },
+          { name: "Apache Airflow", note: "daily + hourly" },
+        ],
+      },
+    ],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

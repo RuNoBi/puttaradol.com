@@ -75,8 +75,8 @@ export function Showroom({ projects }: { projects: Project[] }) {
               I&apos;ve built.
             </h2>
             <p className="mt-10 max-w-[34ch] text-lg leading-relaxed text-muted">
-              Four projects, one at a time — from a production ELT platform to cloud pipelines and a model that
-              predicts SLA breaches.
+              Five projects, one at a time — from a production ELT platform to cloud pipelines, a model that
+              predicts SLA breaches and a batch + streaming market-data platform.
             </p>
             <p className="mt-12 hidden items-center gap-4 text-label tracking-[0.22em] text-muted uppercase lg:flex">
               Keep scrolling <span className="h-px w-16 bg-accent" />
@@ -152,7 +152,7 @@ export function Showroom({ projects }: { projects: Project[] }) {
                           <span>
                             <span className="text-text">{slide.title}</span> — {story.slides.length} slides in the case
                           </span>
-                          <span className="hidden sm:inline">Illustration</span>
+                          <span className="hidden sm:inline">{slide.visual.type === "candles" ? "Real data" : "Illustration"}</span>
                         </p>
                       </ActivateOnView>
                     );

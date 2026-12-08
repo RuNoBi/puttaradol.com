@@ -71,6 +71,12 @@ function Body({ visual: v }: { visual: Visual }) {
         </div>
       );
 
+    case "candles":
+      return <Candles {...v} />;
+
+    case "stream":
+      return <Stream {...v} />;
+
     case "flow":
       return (
         <div className="flex flex-col gap-5">
@@ -451,6 +457,123 @@ function Body({ visual: v }: { visual: Visual }) {
         </ol>
       );
   }
+}
+
+/** Monthly candlesticks drawn from real data; bars rise in left to right. */
+function Candles({ bars, from, to, stats }: Extract<Visual, { type: "candles" }>) {
+  const W = 720;
+  const H = 240;
+  const lo = Math.min(...bars.map((b) => b[2]));
+  const hi = Math.max(...bars.map((b) => b[1]));
+  const y = (v: number) => H - 6 - ((v - lo) / (hi - lo)) * (H - 12);
+  const step = W / bars.length;
+  const body = Math.max(step * 0.58, 2);
+  const last = bars[bars.length - 1][3];
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="sv-in flex items-baseline justify-between gap-4" style={i(0)}>
+        <span className="tnum text-[clamp(1.8rem,3vw,2.6rem)] leading-none font-extralight tracking-[-0.04em]">
+          {last.toLocaleString("en-US")}
+          <span className="ml-2 text-xs tracking-normal text-muted">USDT</span>
+        </span>
+        <span className="text-xs text-muted">
+          {from} – {to}
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full overflow-visible" role="img" aria-label="Bitcoin monthly candlestick chart">
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line key={f} x1={0} x2={W} y1={H * f} y2={H * f} stroke="var(--line)" strokeDasharray="2 6" />
+        ))}
+        {bars.map(([o, h, l, c], k) => {
+          const up = c >= o;
+          const x = k * step + step / 2;
+          return (
+            <g
+              key={k}
+              className="sv-candle"
+              style={{ "--i": k, color: up ? "var(--accent)" : "var(--warn)" } as CSSProperties}
+            >
+              <line x1={x} x2={x} y1={y(h)} y2={y(l)} stroke="currentColor" strokeWidth={1} opacity={0.7} />
+              <rect
+                x={x - body / 2}
+                y={y(Math.max(o, c))}
+                width={body}
+                height={Math.max(Math.abs(y(o) - y(c)), 1)}
+                rx={1}
+                fill="currentColor"
+                fillOpacity={up ? 0.9 : 0.75}
+              />
+            </g>
+          );
+        })}
+      </svg>
+      <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+        {stats.map((s, n) => (
+          <div key={s.label} className="sv-in flex flex-col gap-1 bg-bg px-4 py-3" style={i(n + 2)}>
+            <dt className="order-2 text-[0.68rem] text-muted">{s.label}</dt>
+            <dd className="tnum text-lg font-light tracking-[-0.02em]">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** A live trade tape scrolling past, the path it takes, and its latency. */
+function Stream({ trades, stages, latency }: Extract<Visual, { type: "stream" }>) {
+  const rows = [...trades, ...trades]; // doubled so the tape loops seamlessly
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center">
+        {stages.map((s, k) => (
+          <Fragment key={s.name}>
+            {k > 0 && (
+              <span
+                aria-hidden
+                className="flow-x relative h-px min-w-3 flex-[0.4] bg-line"
+                style={{ "--d": `${k * 0.3}s` } as CSSProperties}
+              />
+            )}
+            <div
+              className="sv-in flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl border border-line bg-bg px-2 py-2.5 text-center"
+              style={i(k)}
+            >
+              <span className="text-[0.8rem] leading-tight">{s.name}</span>
+              <span className="text-[0.66rem] text-muted">{s.note}</span>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <div
+        className="sv-in relative h-[11.5rem] overflow-hidden rounded-xl border border-line bg-bg"
+        style={i(stages.length)}
+      >
+        <ul className="sv-tape flex flex-col" aria-label="Example trades">
+          {rows.map((t, n) => (
+            <li
+              key={n}
+              aria-hidden={n >= trades.length}
+              className="tnum grid grid-cols-[5.5rem_1fr_auto_3.2rem] items-center gap-3 border-b border-line px-4 py-2.5 text-[0.75rem]"
+            >
+              <span>{t.symbol.replace("USDT", "")}<span className="text-muted">/USDT</span></span>
+              <span className="text-right">{t.price}</span>
+              <span className="text-right text-muted">{t.qty}</span>
+              <span className={`text-right ${t.side === "buy" ? "text-accent" : "text-warn"}`}>{t.side}</span>
+            </li>
+          ))}
+        </ul>
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-bg to-transparent" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-bg to-transparent" />
+      </div>
+      <p className="sv-in flex items-baseline gap-3" style={i(stages.length + 1)}>
+        <span className="sv-pulse size-2 shrink-0 self-center rounded-full bg-accent" />
+        <span className="tnum text-[clamp(2rem,3.4vw,3rem)] leading-none font-extralight tracking-[-0.04em] whitespace-nowrap text-accent">
+          {latency.value}
+        </span>
+        <span className="text-sm text-muted">{latency.label}</span>
+      </p>
+    </div>
+  );
 }
 
 function TableCard({ name, cols, style, accent }: { name: string; cols: string[]; style: CSSProperties; accent?: boolean }) {

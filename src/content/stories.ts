@@ -44,7 +44,23 @@ export type Visual =
       fresh?: number[];
     }
   | { type: "joins"; title: string; tables: { name: string; cols: string[] }[]; output: { name: string; cols: string[] } }
-  | { type: "tiers"; title: string; tiers: { name: string; rule: string; size: number }[] };
+  | { type: "tiers"; title: string; tiers: { name: string; rule: string; size: number }[] }
+  | {
+      type: "candles";
+      title: string;
+      /** [open, high, low, close] per bar, oldest first. */
+      bars: [number, number, number, number][];
+      from: string;
+      to: string;
+      stats: { value: string; label: string }[];
+    }
+  | {
+      type: "stream";
+      title: string;
+      trades: { symbol: string; price: string; qty: string; side: "buy" | "sell" }[];
+      stages: { name: string; note: string }[];
+      latency: { value: string; label: string };
+    };
 
 export type Slide = {
   /** Short chapter name, shown in the deck's progress rail. */
@@ -59,6 +75,29 @@ export type Story = {
   /** Which slide's visual stands in for the project on the home page. */
   cover: number;
 };
+
+// Bitcoin monthly [open, high, low, close] in USDT, Jan 2021 – Dec 2026 (month to
+// date), from Tickstream's own fct_candles_daily. Public Binance market data.
+const BTC_MONTHLY: [number, number, number, number][] = [
+  [28924, 41950, 28130, 33093], [33093, 58353, 32296, 45136], [45134, 61844, 44951, 58741], [58739, 64854, 46930, 57694],
+  [57697, 59500, 30000, 37254], [37254, 41330, 28805, 35045], [35045, 42448, 29278, 41462], [41462, 50500, 37333, 47101],
+  [47101, 52920, 39600, 43824], [43820, 67000, 43283, 61300], [61300, 69000, 53257, 56951], [56951, 59054, 42000, 46217],
+  [46217, 47990, 32917, 38467], [38467, 45821, 34322, 43160], [43160, 48190, 37155, 45510], [45510, 47444, 37578, 37631],
+  [37631, 40024, 26700, 31801], [31801, 31983, 17622, 19942], [19942, 24668, 18781, 23293], [23296, 25211, 19520, 20050],
+  [20048, 22799, 18126, 19423], [19423, 21085, 18190, 20491], [20491, 21481, 15476, 17164], [17166, 18388, 16256, 16542],
+  [16542, 23961, 16499, 23125], [23125, 25250, 21351, 23142], [23142, 29185, 19549, 28465], [28465, 31000, 26943, 29233],
+  [29233, 29820, 25811, 27210], [27210, 31432, 24800, 30472], [30472, 31804, 28862, 29232], [29232, 30244, 25166, 25941],
+  [25941, 27484, 24901, 26963], [26963, 35280, 26539, 34640], [34640, 38450, 34097, 37724], [37724, 44700, 37616, 42284],
+  [42284, 48969, 38555, 42580], [42580, 64000, 41884, 61131], [61131, 73777, 59005, 71280], [71280, 72798, 59192, 60672],
+  [60672, 71979, 56553, 67540], [67540, 71997, 58402, 62772], [62772, 70080, 53486, 64628], [64628, 65660, 49000, 58974],
+  [58974, 66498, 52550, 63328], [63328, 73620, 58946, 70292], [70292, 99588, 66835, 96408], [96408, 108353, 90500, 93576],
+  [93576, 109588, 89257, 102430], [102430, 102784, 78259, 84350], [84350, 95000, 76606, 82550], [82550, 95758, 74508, 94172],
+  [94172, 111980, 93377, 104592], [104592, 110530, 98200, 107146], [107147, 123218, 105100, 115764], [115764, 124474, 107350, 108246],
+  [108246, 117900, 107255, 114049], [114049, 126200, 102000, 109608], [109608, 111250, 80600, 90360], [90360, 94589, 83823, 87648],
+  [87648, 97924, 75720, 78741], [78741, 79424, 60000, 66973], [66973, 76000, 65000, 68284], [68284, 79486, 65712, 76347],
+  [76347, 82850, 72512, 73674], [73674, 74092, 58115, 58625], [58625, 66956, 57800, 62888], [62888, 81479, 62275, 78581],
+  [78581, 87396, 74968, 83624], [83624, 87220, 76326, 77582], [77582, 81196, 55130, 59613], [59613, 61500, 40833, 47428],
+];
 
 export const stories: Record<string, Story> = {
   "ube-elt-platform": {
@@ -365,6 +404,112 @@ export const stories: Record<string, Story> = {
             { name: "Loyal", rule: "total spend > 500", size: 0.62 },
             { name: "Normal", rule: "everyone else", size: 1 },
           ],
+        },
+      },
+    ],
+  },
+  tickstream: {
+    cover: 0,
+    slides: [
+      {
+        label: "Idea",
+        title: "Six years of markets, one minute at a time.",
+        body: "Tickstream collects every one-minute candle for 20 crypto markets since 2021 — 62 million rows — and every live trade as it happens, then models them into prices, returns and risk.",
+        visual: {
+          type: "candles",
+          title: "BTC / USDT · monthly, from the warehouse",
+          bars: BTC_MONTHLY,
+          from: "Jan 2021",
+          to: "Dec 2026",
+          stats: [
+            { value: "62.2M", label: "minute candles" },
+            { value: "20", label: "markets" },
+            { value: "−77%", label: "deepest BTC drawdown" },
+          ],
+        },
+      },
+      {
+        label: "Architecture",
+        title: "Batch and streaming, into one warehouse.",
+        body: "History comes from Binance's public archives; live trades come through a WebSocket into Kafka. Both land as Parquet, then dbt models them in BigQuery. Airflow schedules every step.",
+        visual: {
+          type: "flow",
+          title: "Architecture",
+          nodes: [
+            { name: "Archives + WebSocket", note: "sources" },
+            { name: "Kafka", note: "live trades" },
+            { name: "Parquet lake", note: "bronze" },
+            { name: "BigQuery + dbt", note: "staging → marts" },
+            { name: "Dashboard", note: "serve" },
+          ],
+          orchestrator: { name: "Apache Airflow", note: "daily batch · hourly stream models" },
+        },
+      },
+      {
+        label: "Backfill",
+        title: "1,398 archives in four minutes.",
+        body: "An async downloader fetches the archives in parallel, checks every file against its SHA-256 checksum and writes one Parquet file per archive — so a rerun overwrites instead of duplicating.",
+        visual: {
+          type: "funnel",
+          title: "Historical backfill",
+          steps: [
+            { value: "1,398", label: "monthly archives, 10 at a time", size: 1 },
+            { value: "SHA-256", label: "every file verified", size: 0.8 },
+            { value: "62.2M", label: "one-minute candles", size: 0.62 },
+            { value: "0", label: "duplicates after load", size: 0.44 },
+          ],
+        },
+      },
+      {
+        label: "Streaming",
+        title: "Every trade, about 50 ms later.",
+        body: "Trades stream through Kafka, keyed by market so each stays in order. The first run drifted eight seconds behind — measuring each stage traced it to compression blocking the event loop. Now the median is ~50 ms.",
+        visual: {
+          type: "stream",
+          title: "trades.raw · live",
+          trades: [
+            { symbol: "BTCUSDT", price: "47,428.10", qty: "0.0310", side: "buy" },
+            { symbol: "ETHUSDT", price: "2,512.44", qty: "1.2000", side: "sell" },
+            { symbol: "SOLUSDT", price: "118.27", qty: "14.50", side: "buy" },
+            { symbol: "BTCUSDT", price: "47,428.00", qty: "0.0042", side: "sell" },
+            { symbol: "XRPUSDT", price: "0.6123", qty: "820", side: "buy" },
+          ],
+          stages: [
+            { name: "WebSocket", note: "exchange" },
+            { name: "Kafka", note: "6 partitions" },
+            { name: "Sink", note: "Parquet" },
+          ],
+          latency: { value: "~50 ms", label: "median, exchange → lake buffer" },
+        },
+      },
+      {
+        label: "Quality",
+        title: "Tests that know the data.",
+        body: "29 dbt tests guard the models. A gap test compares each market with the rest: exchange-wide maintenance passes, a hole in one market fails. I proved it by deleting 30 minutes of data on purpose.",
+        visual: {
+          type: "monitor",
+          title: "dbt build",
+          pipelines: [
+            { name: "Unique (symbol, minute)", status: "ok" },
+            { name: "OHLC values consistent", status: "ok" },
+            { name: "Source freshness", status: "ok" },
+            { name: "Market-specific gaps", status: "fail" },
+          ],
+          alert: { title: "Test failed", body: "One market is missing 30 minutes that the others have." },
+        },
+      },
+      {
+        label: "Cost",
+        title: "Production on a zero budget.",
+        body: "The warehouse runs on BigQuery's free tier. The first build read 22 GB, mostly tests rescanning history. Letting BigQuery skip old monthly tables cut it to 6 GB — under a fifth of the free monthly quota.",
+        visual: {
+          type: "compare",
+          title: "Query cost per dbt build",
+          rows: [
+            { label: "First build", value: "22 GB", size: 1 },
+            { label: "After table pruning", value: "6 GB", size: 0.27, good: true },
+          ],
+          headline: { value: "−73%", label: "data scanned per build" },
         },
       },
     ],

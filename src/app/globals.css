@@ -373,7 +373,38 @@ body {
   transition-delay: 1.3s;
 }
 
+/* Candles grow from their middle, left to right. */
+.sv-candle {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.7s var(--ease-out-expo),
+    opacity 0.3s ease;
+}
+.is-active .sv-candle {
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(var(--i, 0) * 16ms + 500ms);
+}
+/* Trade tape: the list is doubled, so moving up by half loops seamlessly. */
+.sv-tape {
+  animation: sv-tape 9s linear infinite;
+}
+@keyframes sv-tape {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .sv-candle {
+    transition: none !important;
+  }
+  .sv-tape {
+    animation: none;
+  }
   .sv-in,
   .sv-bar,
   .sv-mark,
