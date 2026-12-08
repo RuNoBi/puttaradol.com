@@ -107,6 +107,23 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         ))}
       </Reveal>
 
+      {p.video && (
+        <figure className="mt-16 md:mt-24">
+          <video
+            className="aspect-[16/10] w-full rounded-[1.5rem] border border-line bg-[#0f1214] object-cover"
+            src={p.video.src}
+            poster={p.video.poster}
+            controls
+            muted
+            playsInline
+            preload="none"
+          >
+            <a href={p.video.src}>Download the walkthrough video</a>
+          </video>
+          <figcaption className="mt-4 max-w-[70ch] text-sm text-muted">{p.video.caption}</figcaption>
+        </figure>
+      )}
+
     </div>
 
       {/* The story, slide by slide */}

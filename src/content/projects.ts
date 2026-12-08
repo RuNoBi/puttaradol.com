@@ -18,6 +18,8 @@ export type Project = {
   repo?: string;
   /** A public, running deployment of the project. */
   live?: { url: string; label: string };
+  /** A short screen recording of the running project (mp4 + poster in /public). */
+  video?: { src: string; poster: string; caption: string };
   repoNote?: string;
   overview: string;
   problem: string;
@@ -109,6 +111,11 @@ export const projects: Project[] = [
     metric: { value: "62M rows", label: "of market data" },
     repo: "https://github.com/RuNoBi/tickstream",
     live: { url: "https://tickstream.streamlit.app", label: "Open the live dashboard" },
+    video: {
+      src: "/media/tickstream-walkthrough.mp4",
+      poster: "/media/tickstream-walkthrough.jpg",
+      caption: "50-second walkthrough of the live dashboard: markets, prices in baht, candles with moving averages, comparison, the live stream and the pipeline.",
+    },
     overview:
       "A data platform for crypto market data. A batch pipeline backfills six years of one-minute candles from Binance's public archives; a streaming pipeline captures every live trade through Kafka. Both land in a Parquet lake, are modelled with dbt in BigQuery, scheduled by Airflow and served to a dashboard.",
     problem:
