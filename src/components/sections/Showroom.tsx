@@ -119,7 +119,7 @@ export function Showroom({ projects }: { projects: Project[] }) {
                     ))}
                   </dl>
 
-                  <div data-rise>
+                  <div data-rise className="flex flex-wrap items-center gap-x-6 gap-y-4">
                     <Link
                       href={`/work/${p.slug}`}
                       className="group inline-flex items-center gap-3 rounded-full border border-text/25 py-3 pr-3 pl-6 text-sm transition-colors duration-500 hover:border-accent hover:bg-accent hover:text-bg"
@@ -129,6 +129,20 @@ export function Showroom({ projects }: { projects: Project[] }) {
                         <ArrowRight className="size-3" />
                       </span>
                     </Link>
+                    {p.live && (
+                      <a
+                        href={p.live.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                      >
+                        <span className="size-1.5 rounded-full bg-accent" />
+                        Live dashboard
+                        <span aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                          ↗
+                        </span>
+                      </a>
+                    )}
                   </div>
                 </div>
 

@@ -66,6 +66,23 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         {p.title}
       </SplitHeading>
       <p className="mt-8 max-w-[44ch] text-[clamp(1.15rem,1.8vw,1.5rem)] leading-snug text-muted">{p.short}</p>
+      {p.live && (
+        <a
+          href={p.live.url}
+          target="_blank"
+          rel="noreferrer"
+          className="group mt-10 inline-flex items-center gap-3 rounded-full border border-accent/50 py-3 pr-3 pl-5 text-sm text-text transition-colors duration-500 hover:bg-accent hover:text-bg"
+        >
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+            <span className="relative inline-flex size-2 rounded-full bg-accent group-hover:bg-bg" />
+          </span>
+          {p.live.label}
+          <span className="flex size-7 items-center justify-center rounded-full bg-text/10">
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      )}
 
       {/* Meta */}
       <Reveal className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
@@ -142,6 +159,18 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
                 View repository
                 <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              {p.live && (
+                <a
+                  href={p.live.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex w-fit items-center gap-3 rounded-full border border-line px-5 py-3 text-sm transition-colors hover:border-accent hover:text-accent"
+                >
+                  <span className="size-2 rounded-full bg-accent" />
+                  {p.live.label}
+                  <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              )}
               {p.repoNote && <p className="max-w-[60ch] text-sm leading-relaxed text-muted">{p.repoNote}</p>}
             </div>
           )}
