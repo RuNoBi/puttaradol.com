@@ -10,6 +10,7 @@ export const contentType = "image/png";
 // Read at module scope from the repo (traced into the deployment bundle).
 const regular = await readFile(join(process.cwd(), "assets/fonts/inter-latin-400-normal.woff"));
 const semibold = await readFile(join(process.cwd(), "assets/fonts/inter-latin-600-normal.woff"));
+const logo = await readFile(join(process.cwd(), "src/app/icon.svg"), "base64");
 const portrait = await readFile(join(process.cwd(), "public/images/portrait.png"), "base64");
 
 export default async function Image() {
@@ -28,7 +29,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 64, width: 760 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, color: "#969ea6" }}>
-            <div style={{ width: 10, height: 10, borderRadius: 10, background: "#62d2c0" }} />
+            <img src={`data:image/svg+xml;base64,${logo}`} alt="" width={44} height={44} />
             {profile.siteUrl.replace("https://", "")}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

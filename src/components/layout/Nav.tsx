@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { TextRoll } from "@/components/motion/TextRoll";
+import { Logo } from "@/components/ui/Logo";
 import { profile } from "@/content/profile";
 
 const items = [
@@ -81,9 +82,10 @@ export function Nav() {
         <nav className="mx-auto flex max-w-[1600px] items-center justify-between px-[var(--gutter)] py-4 text-sm">
           <Link
             href="/"
-            className="text-[0.8rem] font-normal tracking-[0.32em] uppercase"
+            className="flex items-center gap-3 text-[0.8rem] font-normal tracking-[0.32em] uppercase"
             onClick={() => setMenu(false)}
           >
+            <Logo className="size-6 shrink-0" />
             {profile.name}
           </Link>
 
