@@ -111,7 +111,7 @@ export const asciiFrag = /* glsl */ `
     float lp = smoothstep(0.03, 0.95, luma(photo.rgb));
     vec3 duo = mix(uShadow, uHigh, lp);
     vec3 real = pow(photo.rgb, vec3(0.9)) * 1.12;
-    vec3 base = mix(mix(duo, real, 0.6), real, reveal);
+    vec3 base = mix(mix(duo, real, 0.75), real, reveal);
 
     // Characters carve the image: brighter inside glyphs, dimmer between.
     float carve = mix(0.68, 1.12, glyph);
@@ -141,7 +141,7 @@ export const asciiFrag = /* glsl */ `
     // Soft vignette: dissolve shoulders and sides so the face leads.
     float fade = smoothstep(0.18, 0.56, uv.y) * smoothstep(0.0, 0.14, uv.x) * smoothstep(1.0, 0.86, uv.x);
     // Faint at rest; the cursor brings it to full strength.
-    float a = photo.a * fade * appear * mix(0.55, 1.0, reveal);
+    float a = photo.a * fade * appear * mix(0.8, 1.0, reveal);
 
     gl_FragColor = vec4(col * a, a);
   }
