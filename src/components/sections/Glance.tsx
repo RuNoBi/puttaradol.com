@@ -14,7 +14,7 @@ export function Glance() {
         <div className="flex flex-col gap-5">
           <p className="eyebrow">In 30 seconds</p>
           <h2 className="max-w-[22ch] text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.05] font-light tracking-[-0.04em] text-balance">
-            A data engineering student with real pipeline work behind him.
+            A computer engineering student who builds data pipelines.
           </h2>
         </div>
         <Link

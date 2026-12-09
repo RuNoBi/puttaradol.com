@@ -5,7 +5,7 @@ export const profile = {
   name: "Puttaradol",
   fullName: "Puttaradol Pongpanich",
   nickname: "Run",
-  role: "Data Engineering Student",
+  role: "Computer Engineering Student",
   headline: "I build pipelines that turn scattered data into something people can actually use.",
   summary:
     "Computer Engineering & Digital Technology student at Chulalongkorn University, with a data engineering internship at UBE Group and a BI technology traineeship at CP Axtra behind me.",

@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 const title = `${profile.fullName} — ${profile.role}`;
-const description = `Puttaradol Pongpanich (Run) — data engineering student from Bangkok. ${profile.summary} Projects, experience and résumé.`;
+const description = `Puttaradol Pongpanich (Run) — computer engineering student from Bangkok. ${profile.summary} Projects, experience and résumé.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
