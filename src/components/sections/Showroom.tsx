@@ -78,7 +78,7 @@ export function Showroom({ projects, status = null }: { projects: Project[]; sta
             </h2>
             <p className="mt-10 max-w-[34ch] text-lg leading-relaxed text-muted">
               Five projects, one at a time — from a production ELT platform and a live batch + streaming
-              market-data platform to a model that predicts SLA breaches and cloud pipelines.
+              market-data pipeline to a model that predicts SLA breaches and cloud pipelines.
             </p>
             <p className="mt-12 hidden items-center gap-4 text-label tracking-[0.22em] text-muted uppercase lg:flex">
               Keep scrolling <span className="h-px w-16 bg-accent" />

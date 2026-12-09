@@ -15,9 +15,11 @@ fi
 [[ -x "$CHROME" ]] || { echo "Chrome not found — set CHROME=/path/to/chrome"; exit 1; }
 
 PORT=3457
+# A throwaway profile, so headless Chrome doesn't hang when your normal Chrome is open.
+PROFILE_DIR="$(mktemp -d)"
 npx next start -p "$PORT" >/dev/null 2>&1 &
 SERVER=$!
-trap 'kill $SERVER 2>/dev/null || true' EXIT
+trap 'kill $SERVER 2>/dev/null || true; rm -rf "$PROFILE_DIR"' EXIT
 
 for _ in $(seq 1 30); do
   curl -sf "http://localhost:$PORT/resume" >/dev/null && break
@@ -25,6 +27,7 @@ for _ in $(seq 1 30); do
 done
 
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+  --user-data-dir="$PROFILE_DIR" --no-first-run \
   --virtual-time-budget=4000 \
   --print-to-pdf="public/resume.pdf" "http://localhost:$PORT/resume" 2>/dev/null
 

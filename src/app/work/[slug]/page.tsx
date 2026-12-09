@@ -184,7 +184,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
         <section className="mt-28 grid grid-cols-12 gap-x-4 gap-y-8 md:mt-40 md:gap-x-6">
           <div className="col-span-12 flex flex-col gap-3 md:col-span-3">
             <h2 className="text-label tracking-[0.22em] uppercase text-muted">Built to last</h2>
-            <p className="max-w-[24ch] text-sm text-muted">How the platform is run, deployed and handed over.</p>
+            <p className="max-w-[24ch] text-sm text-muted">How the project is run, deployed and handed over.</p>
           </div>
           <Reveal as="ul" className="col-span-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line sm:grid-cols-2 md:col-span-9">
             {p.practices.map((x) => (

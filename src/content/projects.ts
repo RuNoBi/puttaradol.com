@@ -98,9 +98,9 @@ export const projects: Project[] = [
   },
   {
     slug: "tickstream",
-    title: "Tickstream: Crypto Market Data Platform",
+    title: "Tickstream: Crypto Market Data Pipeline",
     short: "Six years of minute-level prices and a live trade stream for 20 crypto markets, priced in USD and baht — batch and streaming, from lake to warehouse to dashboard.",
-    kind: "Batch + streaming platform",
+    kind: "Batch + streaming pipeline",
     context: "Personal project",
     period: "Dec 2026 — ongoing",
     role: "Design and build, end to end",
@@ -130,9 +130,9 @@ export const projects: Project[] = [
       caption: "50-second walkthrough of the live dashboard: markets, prices in baht, candles with moving averages, comparison, the live stream and the pipeline.",
     },
     overview:
-      "A data platform for crypto market data. A batch pipeline backfills six years of one-minute candles from Binance's public archives; a streaming pipeline captures every live trade through Kafka. Both land in a Parquet lake, are modelled with dbt in BigQuery, scheduled by Airflow and served to a dashboard.",
+      "A data pipeline for crypto market data. A batch job backfills six years of one-minute candles from Binance's public archives; a streaming job captures every live trade through Kafka. Both land in a Parquet lake, are modelled with dbt in BigQuery, scheduled by Airflow and served to a dashboard.",
     problem:
-      "Market data arrives two ways at once — years of history in thousands of archive files, and a live feed that never stops. I wanted one platform that handles both reliably, can be rerun safely at any point, and tells me when the data is wrong.",
+      "Market data arrives two ways at once — years of history in thousands of archive files, and a live feed that never stops. I wanted one pipeline that handles both reliably, can be rerun safely at any point, and tells me when the data is wrong.",
     built: [
       "An async backfill that downloads and SHA-256-verifies 1,398 monthly archives — 62.2M one-minute candles for 20 markets — in 4.3 minutes, idempotent and resumable.",
       "A streaming pipeline: Binance WebSocket → Kafka (Redpanda, 6 partitions, keyed by symbol) → a micro-batch sink that writes Parquet and commits offsets only after each write.",
