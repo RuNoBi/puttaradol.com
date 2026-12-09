@@ -8,7 +8,7 @@ export const profile = {
   role: "Data Engineer",
   headline: "I build pipelines that turn scattered data into something people can actually use.",
   summary:
-    "Year-3 Computer Engineering & Digital Technology student at Chulalongkorn University, with two data engineering internships behind me — at UBE Group and CP Axtra.",
+    "Year-3 Computer Engineering & Digital Technology student at Chulalongkorn University, with a data engineering internship at UBE Group and a BI technology traineeship at CP Axtra behind me.",
   status: "Available for a co-op internship",
   /** Shown to recruiters in the hero, contact section and résumé. */
   availability: {
@@ -45,7 +45,7 @@ export const glance = [
   },
   {
     label: "Experience",
-    value: "2 data engineering internships",
+    value: "2 internships",
     detail: "UBE Group (2026) · CP Axtra (2025)",
     accent: false,
   },
@@ -65,7 +65,7 @@ export const glance = [
 
 /** Big numbers for the About section. Every figure comes from real work. */
 export const stats = [
-  { key: "internships", value: "2", label: "Data engineering internships", detail: "UBE Group · CP Axtra" },
+  { key: "internships", value: "2", label: "Internships", detail: "UBE Group · CP Axtra" },
   { key: "records_processed", value: "700K+", label: "Complaint records processed", detail: "City Issue Breach Predictor" },
   { key: "query_latency", value: "600×", label: "Faster data retrieval (10 min → 0.1–3 s)", detail: "UBE warehouse & marts" },
   { key: "models_compared", value: "5", label: "ML models trained & compared", detail: "SLA breach prediction" },

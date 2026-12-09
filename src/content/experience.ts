@@ -38,12 +38,12 @@ export const experience: Role[] = [
     type: "Internship · Hybrid · BI Technology Trainee Program",
     period: "May – Jul 2025",
     location: "Bangkok, Thailand",
-    summary: "Built scheduled retail ETL pipelines on two cloud platforms — Databricks and Tencent WeData — using PySpark, SQL and a Medallion architecture.",
+    summary: "A trainee programme where I learned cloud data engineering hands-on, building practice ETL workflows on Databricks, Azure Data Factory and Tencent WeData with public retail datasets.",
     points: [
-      "Built and scheduled hourly ETL jobs on Databricks that clean, transform and aggregate retail sales data with PySpark and SQL into Delta Lake tables.",
-      "Built multi-node pipeline DAGs in Tencent WeData (SQL, PySpark, Python shell and branch nodes) on COS object storage and the DLC SQL engine, with scheduling.",
-      "Applied a Medallion architecture from raw to cleaned to Gold tables, including customer spend summaries and segmentation logic.",
-      "Joined a multi-table retail dataset (orders, customers, products, payments) to analyse customer and product trends, delivered as three documented projects on GitHub.",
+      "Learned cloud data engineering through guided practice: built sample ETL/ELT workflows on Databricks and Azure Data Factory with public retail data.",
+      "Explored Tencent WeData (DLC, Spark SQL, COS) by building practice pipelines with SQL and PySpark nodes.",
+      "Wrote PySpark transformations for cleaning, aggregation and customer spend summaries, stored as Delta Lake tables.",
+      "Documented the practice work as three public projects on GitHub.",
     ],
     tools: ["Python", "SQL", "PySpark", "Databricks", "Delta Lake", "Tencent WeData", "Azure Data Factory"],
     project: "retail-etl-azure-databricks",
@@ -60,6 +60,18 @@ export const education = {
   logo: "/logos/chula.png",
   gpax: "3.06",
 };
+
+export const awards = [
+  {
+    name: "Finalist (top 6 teams) — CEDT Sandbox Hackathon",
+    date: "2025",
+    project: "Smart Food Waste Assistant",
+    points: [
+      "An AI-assisted app concept that helps households cut food waste by tracking expiry dates, with reminders and AI-suggested recipes.",
+      "Designed the system workflow and user experience, and pitched a working concept as a team under competition time limits.",
+    ],
+  },
+];
 
 export const certifications = [
   {

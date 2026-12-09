@@ -25,7 +25,7 @@ export function About() {
           </p>
           <p data-reveal className="max-w-[54ch] text-lg leading-relaxed text-muted">
             At UBE Group I built an ELT platform that brought data retrieval down from about ten minutes to around a
-            second. At CP Axtra I built scheduled ETL jobs on Databricks and Tencent WeData with PySpark and SQL.
+            second. At CP Axtra I learned the cloud side, building practice ETL workflows on Databricks and Tencent WeData.
           </p>
         </Reveal>
 
