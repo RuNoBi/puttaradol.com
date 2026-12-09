@@ -51,7 +51,7 @@ export default async function Image() {
           alt=""
           width={420}
           height={560}
-          style={{ position: "absolute", right: 30, bottom: -20, opacity: 1 }}
+          style={{ position: "absolute", right: 30, bottom: -150, opacity: 1 }}
         />
         <div
           style={{
