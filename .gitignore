@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local notes and editor config (kept out of the public repo)
+PLAN.md
+.claude/launch.json
+linkedin-drafts.md

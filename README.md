@@ -1,6 +1,6 @@
 # puttaradol.com
 
-Portfolio of Puttaradol Pongpanich (Run) — Data Engineer.
+Portfolio of Puttaradol Pongpanich (Run), a Computer Engineering student at Chulalongkorn University.
 Next.js 16 · Tailwind v4 · Three.js · GSAP · Motion · Lenis.
 
 ## Develop
