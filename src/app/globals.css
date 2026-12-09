@@ -602,6 +602,10 @@ body {
     background: #fff !important;
     color: #111 !important;
   }
+  /* The page margins take the canvas colour, which color-scheme: dark makes near-black. */
+  html {
+    color-scheme: light !important;
+  }
   .site-header,
   .site-footer,
   canvas,
@@ -637,8 +641,11 @@ body {
     display: grid !important;
     grid-template-columns: 8rem 1fr !important;
     gap: 2rem !important;
-    padding-top: 1.4rem !important;
-    padding-bottom: 1.4rem !important;
+    padding-top: 1.1rem !important;
+    padding-bottom: 1.1rem !important;
+  }
+  .resume-sheet dl > div {
+    grid-template-columns: 13rem 1fr !important;
   }
   /* Keep single entries together, let sections flow across pages. */
   .resume-sheet > section > div > div > div {
@@ -650,6 +657,13 @@ body {
   }
   .resume-sheet [class*="border-line"] {
     border-color: #ddd !important;
+  }
+  /* Wide tracking makes PDF text extractors (and résumé scanners) read "S U M M A R Y". */
+  .resume-sheet h2 {
+    letter-spacing: 0.04em !important;
+  }
+  .resume-sheet a {
+    text-decoration: none !important;
   }
 }
 

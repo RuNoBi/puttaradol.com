@@ -23,7 +23,7 @@ export const profile = {
   googleVerification: "" as string,
   university: "Chulalongkorn University",
   program: "B.Eng. Computer Engineering & Digital Technology (CEDT)",
-  focus: "ELT pipelines · data warehousing · orchestration",
+  focus: "ELT pipelines · data warehousing · orchestration · streaming",
   links: {
     // Leave empty to hide email everywhere on the site.
     email: "hello@puttaradol.com",

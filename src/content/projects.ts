@@ -34,6 +34,8 @@ export type Project = {
   docs?: { label: string; url: string }[];
   /** What comes next, stated plainly. */
   nextSteps?: string[];
+  /** Résumé bullets; when set, the résumé shows these instead of `short`. */
+  resumePoints?: string[];
 };
 
 export const projects: Project[] = [
@@ -115,6 +117,11 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     metric: { value: "62M rows", label: "of market data" },
+    resumePoints: [
+      "Backfilled 62.2M one-minute candles for 20 markets from 1,398 checksum-verified archives in 4.3 minutes, rerunnable at any step.",
+      "Streamed live trades through Kafka (Redpanda) into a Parquet lake at ~50 ms median latency, committing offsets only after each write.",
+      "Modelled in dbt (11 models, 29 data tests) on DuckDB in CI and BigQuery in production; a daily GitHub Actions batch on the free BigQuery sandbox, query cost cut from 22 GB to 6 GB per build.",
+    ],
     repo: "https://github.com/RuNoBi/tickstream",
     live: { url: "https://tickstream.streamlit.app", label: "Open the live dashboard" },
     video: {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PrintButton } from "@/app/resume/PrintButton";
 import { certifications, education, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { getProject, type Project } from "@/content/projects";
 import { categories, stack } from "@/content/stack";
 
 export const metadata: Metadata = {
@@ -12,6 +12,21 @@ export const metadata: Metadata = {
 };
 
 const site = profile.siteUrl.replace("https://", "");
+
+/** Real company work first, then the flagship personal project. */
+const resumeProjects = [
+  "ube-elt-platform",
+  "tickstream",
+  "city-issue-breach-predictor",
+  "retail-etl-azure-databricks",
+]
+  .map(getProject)
+  .filter((p): p is Project => Boolean(p));
+
+const focus = profile.focus.split(" · ");
+const focusText = `${focus.slice(0, -1).join(", ")} and ${focus.at(-1)}`;
+
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 /** One-page résumé generated from the same content as the site. Print → PDF. */
 export default function Resume() {
@@ -35,16 +50,26 @@ export default function Resume() {
           </div>
           <ul className="flex flex-col gap-1 text-sm text-muted md:text-right">
             <li>{profile.location.replace(", TH", ", Thailand")}</li>
-            {profile.links.email && <li>{profile.links.email}</li>}
-            <li>{site}</li>
-            <li>linkedin.com/in/puttaradol</li>
-            <li>github.com/RuNoBi</li>
+            {profile.links.email && (
+              <li>
+                <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+              </li>
+            )}
+            <li>
+              <a href={profile.siteUrl}>{site}</a>
+            </li>
+            <li>
+              <a href={profile.links.linkedin}>{bare(profile.links.linkedin)}</a>
+            </li>
+            <li>
+              <a href={profile.links.github}>{bare(profile.links.github)}</a>
+            </li>
           </ul>
         </header>
 
         <Block title="Summary">
           <p className="leading-relaxed">
-            {profile.summary} I focus on {profile.focus.replaceAll(" · ", ", ")}.
+            {profile.summary} I focus on {focusText}.
           </p>
         </Block>
 
@@ -73,13 +98,29 @@ export default function Resume() {
 
         <Block title="Projects">
           <div className="flex flex-col gap-5">
-            {projects.map((p) => (
+            {resumeProjects.map((p) => (
               <div key={p.slug}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-semibold">{p.title}</h3>
-                  <span className="text-sm text-muted">{p.context}</span>
+                  <span className="text-sm text-muted">
+                    {p.context}
+                    {p.live && (
+                      <>
+                        {" · "}
+                        <a href={p.live.url}>{bare(p.live.url)}</a>
+                      </>
+                    )}
+                  </span>
                 </div>
-                <p className="mt-1 text-[0.95rem] leading-relaxed">{p.short}</p>
+                {p.resumePoints ? (
+                  <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-[0.95rem] leading-relaxed marker:text-muted">
+                    {p.resumePoints.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1 text-[0.95rem] leading-relaxed">{p.short}</p>
+                )}
                 <p className="mt-1 text-sm text-muted">{p.stack.join(" · ")}</p>
               </div>
             ))}
@@ -92,7 +133,7 @@ export default function Resume() {
             <span className="tnum text-sm text-muted">{education.period}</span>
           </div>
           <p className="text-[0.95rem]">
-            {education.degree}, {education.field}
+            {education.degree}, {education.field} · GPAX {education.gpax}
           </p>
         </Block>
 
