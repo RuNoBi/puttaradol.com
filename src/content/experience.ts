@@ -56,7 +56,7 @@ export const education = {
   degree: "Bachelor of Engineering (B.Eng.)",
   field: "Computer Engineering & Digital Technology (CEDT)",
   period: "2024 – 2027",
-  note: "Year 3",
+  note: "2024 – 2027",
   logo: "/logos/chula.png",
   gpax: "3.06",
 };

@@ -5,13 +5,17 @@ export const profile = {
   name: "Puttaradol",
   fullName: "Puttaradol Pongpanich",
   nickname: "Run",
-  role: "Data Engineer",
+  role: "Data Engineering Student",
   headline: "I build pipelines that turn scattered data into something people can actually use.",
   summary:
-    "Year-3 Computer Engineering & Digital Technology student at Chulalongkorn University, with a data engineering internship at UBE Group and a BI technology traineeship at CP Axtra behind me.",
-  status: "Available for a co-op internship",
-  /** Shown to recruiters in the hero, contact section and résumé. */
+    "Computer Engineering & Digital Technology student at Chulalongkorn University, with a data engineering internship at UBE Group and a BI technology traineeship at CP Axtra behind me.",
+  /**
+   * The one switch for "I'm looking". While `open` is true the hero, the "In 30 seconds"
+   * card, the contact section and the résumé header show the co-op details below.
+   * Set it to false after placement and every mention disappears at once.
+   */
   availability: {
+    open: true as boolean,
     label: "Data Engineering co-op",
     period: "May – Jul 2027",
     detail: "Year 4, Term 1 · Bangkok · on-site or hybrid",
@@ -23,7 +27,7 @@ export const profile = {
   googleVerification: "" as string,
   university: "Chulalongkorn University",
   program: "B.Eng. Computer Engineering & Digital Technology (CEDT)",
-  focus: "ELT pipelines · data warehousing · orchestration · streaming",
+  focus: "ELT pipelines · data warehousing · orchestration",
   links: {
     // Leave empty to hide email everywhere on the site.
     email: "hello@puttaradol.com",
@@ -36,13 +40,15 @@ export const profile = {
 } as const;
 
 /** "In 30 seconds" — the recruiter summary right under the hero. */
+const lookingFor = {
+  label: "Looking for",
+  value: profile.availability.label,
+  detail: `${profile.availability.period} · Bangkok · on-site or hybrid`,
+  accent: false,
+};
+
 export const glance = [
-  {
-    label: "Looking for",
-    value: "Data Engineering co-op",
-    detail: "May – Jul 2027 · Bangkok · on-site or hybrid",
-    accent: false,
-  },
+  ...(profile.availability.open ? [lookingFor] : []),
   {
     label: "Experience",
     value: "2 internships",
@@ -57,17 +63,17 @@ export const glance = [
   },
   {
     label: "Proof",
-    value: "600× faster data retrieval",
-    detail: "At UBE: ~10 minutes down to 0.1–3 seconds",
+    value: "~10 min → 0.1–3 s",
+    detail: "Data retrieval time at UBE, after the new warehouse and marts",
     accent: true,
   },
-] as const;
+];
 
 /** Big numbers for the About section. Every figure comes from real work. */
 export const stats = [
   { key: "internships", value: "2", label: "Internships", detail: "UBE Group · CP Axtra" },
   { key: "records_processed", value: "700K+", label: "Complaint records processed", detail: "City Issue Breach Predictor" },
-  { key: "query_latency", value: "600×", label: "Faster data retrieval (10 min → 0.1–3 s)", detail: "UBE warehouse & marts" },
+  { key: "query_latency", value: "0.1–3 s", label: "Data retrieval, down from ~10 minutes", detail: "UBE warehouse & marts" },
   { key: "models_compared", value: "5", label: "ML models trained & compared", detail: "SLA breach prediction" },
 ] as const;
 

@@ -22,10 +22,12 @@ export function Hero() {
         <div data-hero-copy className="relative z-10 flex flex-col gap-9 md:max-w-[min(46%,38rem)] md:pt-4">
           <div className="rise flex flex-wrap items-center gap-x-6 gap-y-3" style={delay(0)}>
             <p className="eyebrow">{profile.role} — Bangkok</p>
-            <p className="inline-flex items-center gap-2 text-sm text-muted">
-              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_20%,transparent)]" />
-              {profile.availability.label} · {profile.availability.period}
-            </p>
+            {profile.availability.open && (
+              <p className="inline-flex items-center gap-2 text-sm text-muted">
+                <span className="size-1.5 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_20%,transparent)]" />
+                {profile.availability.label} · {profile.availability.period}
+              </p>
+            )}
           </div>
 
           <h2

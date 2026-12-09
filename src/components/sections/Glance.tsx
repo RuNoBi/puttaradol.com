@@ -14,7 +14,7 @@ export function Glance() {
         <div className="flex flex-col gap-5">
           <p className="eyebrow">In 30 seconds</p>
           <h2 className="max-w-[22ch] text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.05] font-light tracking-[-0.04em] text-balance">
-            A data engineer who has already shipped pipelines at two companies.
+            A data engineering student with real pipeline work behind him.
           </h2>
         </div>
         <Link
@@ -31,7 +31,7 @@ export function Glance() {
       <Reveal
         as="dl"
         stagger={0.08}
-        className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-4"
+        className={`grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line ${glance.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}
       >
         {glance.map((g) => (
           <div key={g.label} data-reveal className="flex flex-col gap-4 bg-bg p-6 md:p-7">

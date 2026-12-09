@@ -11,7 +11,8 @@ export const categories = [
 
 export type Category = (typeof categories)[number];
 
-export const stack: { name: string; category: Category; usedIn: string[] }[] = [
+/** `learning: true` = only tried in a learning project; shown on the site (with where), left off the résumé's skills list. */
+export const stack: { name: string; category: Category; usedIn: string[]; learning?: boolean }[] = [
   { name: "Python", category: "Languages", usedIn: ["Tickstream", "CP Axtra", "Breach Predictor"] },
   { name: "SQL", category: "Languages", usedIn: ["UBE Group", "Tickstream", "CP Axtra", "Olist Analytics"] },
 
@@ -21,7 +22,7 @@ export const stack: { name: string; category: Category; usedIn: string[] }[] = [
   { name: "Spark SQL", category: "Processing", usedIn: ["CP Axtra"] },
 
   { name: "Apache Airflow", category: "Ingestion & orchestration", usedIn: ["UBE Group", "Tickstream"] },
-  { name: "Apache Kafka", category: "Ingestion & orchestration", usedIn: ["Tickstream"] },
+  { name: "Apache Kafka", category: "Ingestion & orchestration", usedIn: ["Tickstream"], learning: true },
   { name: "Airbyte", category: "Ingestion & orchestration", usedIn: ["UBE Group"] },
   { name: "Azure Data Factory", category: "Ingestion & orchestration", usedIn: ["CP Axtra", "Retail ETL"] },
 

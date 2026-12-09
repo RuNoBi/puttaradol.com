@@ -187,8 +187,8 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Result",
-        title: "From ten minutes to about a second.",
-        body: "Data retrieval dropped from ~10 minutes to 0.1–3 seconds — around 600× faster — with fully automated pipelines and alerts.",
+        title: "From ten minutes to a few seconds.",
+        body: "Data retrieval dropped from ~10 minutes to 0.1–3 seconds, with fully automated pipelines and alerts.",
         visual: {
           type: "compare",
           title: "Data retrieval time",
@@ -196,7 +196,7 @@ export const stories: Record<string, Story> = {
             { label: "Before · nested views", value: "~10 min", size: 1 },
             { label: "After · warehouse + marts", value: "0.1–3 s", size: 0.02, good: true },
           ],
-          headline: { value: "600×", label: "faster data retrieval" },
+          headline: { value: "0.1–3 s", label: "data retrieval, down from ~10 min" },
         },
       },
     ],

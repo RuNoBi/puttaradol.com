@@ -35,7 +35,9 @@ export default function Resume() {
         <header className="text-center">
           <h1 className="resume-serif text-[2.6rem] leading-none">{profile.fullName}</h1>
           <p className="mt-2">
-            {profile.role} · Seeking a {profile.availability.label}, {profile.availability.period}
+            {profile.availability.open
+              ? `Seeking a ${profile.availability.label}, ${profile.availability.period}`
+              : profile.role}
           </p>
           <p className="mt-1">
             {profile.location.replace(", TH", ", Thailand")}
@@ -65,7 +67,7 @@ export default function Resume() {
               <li key={c}>
                 <span className="font-semibold">{c}:</span>{" "}
                 {stack
-                  .filter((s) => s.category === c)
+                  .filter((s) => s.category === c && !s.learning)
                   .map((s) => s.name)
                   .join(", ")}
               </li>
