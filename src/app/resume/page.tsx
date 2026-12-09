@@ -49,7 +49,13 @@ export default function Resume() {
             </p>
           </div>
           <ul className="flex flex-col gap-1 text-sm text-muted md:text-right">
-            <li>{profile.location.replace(", TH", ", Thailand")}</li>
+            <li>
+              {profile.location.replace(", TH", ", Thailand")}
+              <span className="print-only">
+                {" · "}
+                <a href={`tel:+66${profile.links.phone.replace(/\D/g, "").slice(1)}`}>{profile.links.phone}</a>
+              </span>
+            </li>
             {profile.links.email && (
               <li>
                 <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>

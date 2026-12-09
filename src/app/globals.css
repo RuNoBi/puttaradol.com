@@ -591,6 +591,13 @@ body {
   }
 }
 
+/* Shown on paper only (the phone number stays off the public pages). */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
 /* ── Print: the résumé page becomes a clean black-on-white A4 ──── */
 @media print {
   @page {

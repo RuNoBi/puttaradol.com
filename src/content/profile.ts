@@ -27,6 +27,8 @@ export const profile = {
   links: {
     // Leave empty to hide email everywhere on the site.
     email: "hello@puttaradol.com",
+    /** Hidden on screen, printed on the PDF résumé (still in the /resume page source). */
+    phone: "061-564-3043",
     github: "https://github.com/RuNoBi",
     linkedin: "https://www.linkedin.com/in/puttaradol/",
     instagram: "https://www.instagram.com/run_ptrd/",
