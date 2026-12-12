@@ -25,7 +25,7 @@ export const experience: Role[] = [
       "Designed and implemented an end-to-end ELT pipeline to centralise fragmented legacy data into a structured data warehouse and data marts.",
       "Built ingestion and transformation workflows with Airbyte, PostgreSQL, dbt and Apache Airflow, with Microsoft SQL Server as the legacy source.",
       "Implemented automated orchestration, pipeline monitoring and failure alerts to improve reliability and reduce manual intervention.",
-      "Developed self-service data marts that let users search, preview, download and access data through APIs.",
+      "Developed self-service data marts that let users search, preview, download and access data through APIs, plus a RAG chatbot (Gemini API + vector database) that answers plain-language questions using warehouse data.",
       "Improved data retrieval from about 10 minutes to 0.1–3 seconds through the redesigned architecture.",
     ],
     tools: ["SQL", "Airbyte", "PostgreSQL", "dbt", "Airflow", "MS SQL Server", "Docker"],

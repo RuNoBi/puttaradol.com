@@ -47,7 +47,7 @@ export const projects: Project[] = [
     context: "UBE Group (Thailand) · Internship",
     period: "May – Jul 2026",
     role: "Data Engineer Intern",
-    stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Docker"],
+    stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Gemini API", "Docker"],
     metric: { value: "10 min → 3 s", label: "data retrieval" },
     repo: "https://github.com/RuNoBi/elt-infra-bootstrap",
     repoNote:
@@ -61,6 +61,7 @@ export const projects: Project[] = [
       "Built ingestion and transformation workflows with Airbyte, PostgreSQL, dbt and Apache Airflow.",
       "Automated orchestration with pipeline monitoring and failure alerts, to improve reliability and cut manual intervention.",
       "Developed self-service data marts where users can search, preview, download and access data through APIs for downstream analytics.",
+      "Added a RAG chatbot: warehouse data indexed in a vector database, retrieved and passed to the Gemini API to answer plain-language questions, so users get numbers without writing SQL.",
       "Packaged the platform as a reproducible Docker bootstrap — environment templates, deployment scripts, health checks and documented setup for dev, staging and production.",
     ],
     practices: [
