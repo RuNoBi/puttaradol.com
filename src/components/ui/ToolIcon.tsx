@@ -41,7 +41,6 @@ const lookup: Record<string, { brand: string } | { glyph: Glyph }> = {
   "ms sql server": { glyph: "database" },
   "delta lake": { glyph: "layers" },
   dbt: { glyph: "transform" },
-  "azure data factory": { glyph: "cloud" },
   "tencent wedata": { glyph: "cloud" },
   ckan: { glyph: "catalog" },
   "power bi": { glyph: "chart" },

@@ -284,7 +284,7 @@ export const projects: Project[] = [
     role: "Data Engineer Intern",
     stack: ["Databricks", "PySpark", "Delta Lake", "SQL", "Git"],
     metric: { value: "CSV → Delta", label: "end-to-end ETL" },
-    repo: "https://github.com/RuNoBi/retail-etl-azure-databricks",
+    repo: "https://github.com/RuNoBi/retail-etl-databricks",
     overview:
       "A hands-on project exploring cloud ETL on Databricks, with Extract, Transform and Load notebooks chained in a Databricks Job, using the public Online Retail II dataset.",
     problem:
