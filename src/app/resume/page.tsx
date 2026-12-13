@@ -68,7 +68,7 @@ export default function Resume() {
                 <span className="font-bold">{c}:</span>{" "}
                 {stack
                   .filter((s) => s.category === c && !s.learning)
-                  .map((s) => s.name)
+                  .map((s) => s.resumeName ?? s.name)
                   .join(", ")}
               </li>
             ))}

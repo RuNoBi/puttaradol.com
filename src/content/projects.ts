@@ -121,7 +121,7 @@ export const projects: Project[] = [
     resumePoints: [
       "Backfilled 62.2M one-minute candles for 20 markets from 1,398 checksum-verified archives in 4.3 minutes, rerunnable at any step.",
       "Streamed live trades through Kafka (Redpanda) into a Parquet lake at ~50 ms median latency, committing offsets only after each write.",
-      "Modelled in dbt (11 models, 29 data tests) on DuckDB in CI and BigQuery in production; a daily GitHub Actions batch on the free BigQuery sandbox, query cost cut from 22 GB to 6 GB per build.",
+      "Modelled in dbt (11 models, 29 data-quality tests) on DuckDB in CI and BigQuery in production; a daily GitHub Actions batch on the free BigQuery sandbox, query cost cut from 22 GB to 6 GB per build.",
     ],
     repo: "https://github.com/RuNoBi/tickstream",
     live: { url: "https://tickstream.streamlit.app", label: "Open the live dashboard" },

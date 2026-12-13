@@ -603,17 +603,19 @@ body {
   list-style: none;
   padding-left: 0;
 }
+/* The dot stays in normal flow (no position: relative/absolute): positioned
+   boxes are painted last, so PDF text readers saw every bullet after Education. */
 .resume-bullets li {
-  position: relative;
   padding-left: 1.15em;
 }
 .resume-bullets li::before {
   content: "";
-  position: absolute;
-  left: 0.4em;
-  top: 0.5em;
+  display: inline-block;
   width: 0.34em;
   height: 0.34em;
+  margin-left: -0.75em;
+  margin-right: 0.41em;
+  vertical-align: 0.12em;
   border-radius: 50%;
   background: currentColor;
 }
