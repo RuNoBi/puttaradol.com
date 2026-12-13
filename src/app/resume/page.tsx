@@ -65,7 +65,7 @@ export default function Resume() {
           <ul className="flex flex-col gap-0.5">
             {categories.map((c) => (
               <li key={c}>
-                <span className="font-semibold">{c}:</span>{" "}
+                <span className="font-bold">{c}:</span>{" "}
                 {stack
                   .filter((s) => s.category === c && !s.learning)
                   .map((s) => s.name)
@@ -147,8 +147,8 @@ export default function Resume() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5">
-      <h2 className="resume-serif mb-2 border-b border-current pb-0.5 text-[1.35rem] leading-tight uppercase">{title}</h2>
+    <section className="mt-4">
+      <h2 className="resume-serif resume-h2 mb-1.5 border-b-[1.5px] border-current pb-0.5 text-[1.45rem] leading-tight uppercase">{title}</h2>
       {children}
     </section>
   );
@@ -157,7 +157,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function EntryHead({
   left,
   right,
-  weight = "font-semibold",
+  weight = "font-bold",
 }: {
   left: React.ReactNode;
   right: React.ReactNode;
@@ -173,7 +173,7 @@ function EntryHead({
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="mt-0.5 flex list-disc flex-col gap-0.5 pl-5">
+    <ul className="resume-bullets mt-0.5 flex flex-col gap-0.5">
       {items.map((pt) => (
         <li key={pt}>{pt}</li>
       ))}

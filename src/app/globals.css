@@ -598,6 +598,29 @@ body {
   letter-spacing: 0;
 }
 
+/* Round résumé bullets drawn by CSS, so no font can clip or swap the glyph. */
+.resume-bullets {
+  list-style: none;
+  padding-left: 0;
+}
+.resume-bullets li {
+  position: relative;
+  padding-left: 1.15em;
+}
+.resume-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0.4em;
+  top: 0.5em;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.resume-h2 {
+  font-weight: 700;
+}
+
 /* Shown on paper only (the phone number stays off the public pages). */
 @media screen {
   .print-only {
@@ -633,7 +656,7 @@ body {
   }
   /* Scale the whole sheet (it is sized in rem) down to résumé density. */
   html {
-    font-size: 9.6px !important;
+    font-size: 10.2px !important;
   }
   .resume-sheet {
     border: 0 !important;
