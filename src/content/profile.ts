@@ -18,7 +18,7 @@ export const profile = {
     open: true as boolean,
     label: "Data & Analytics Engineering co-op",
     period: "May – Jul 2027",
-    detail: "Year 4, Term 1 · Bangkok · on-site or hybrid",
+    detail: "Year 3, summer term · Bangkok · on-site or hybrid",
   },
   location: "Bangkok, TH",
   timezone: "Asia/Bangkok",
