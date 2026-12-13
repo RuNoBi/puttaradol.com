@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /** Real company work first, then the flagship personal project. */
-const resumeProjects = ["ube-elt-platform", "tickstream", "city-issue-breach-predictor", "retail-etl-azure-databricks"]
+const resumeProjects = ["ube-elt-platform", "tickstream", "city-issue-breach-predictor", "retail-etl-databricks"]
   .map(getProject)
   .filter((p): p is Project => Boolean(p));
 

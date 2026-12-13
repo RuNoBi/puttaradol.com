@@ -41,12 +41,12 @@ export const experience: Role[] = [
     summary: "A trainee programme where I learned cloud data engineering hands-on, building practice ETL workflows on Databricks and Tencent WeData with public retail datasets.",
     points: [
       "Learned cloud data engineering through guided practice: built sample ETL workflows on Databricks (notebooks chained in a Databricks Job) with public retail data.",
-      "Explored Tencent WeData (DLC, Spark SQL, COS) by building practice pipelines with SQL and PySpark nodes.",
+      "Explored Tencent WeData by building a sample ETL workflow with DLC SQL nodes, from a raw TDSQL table to a TCHouse customer summary.",
       "Wrote PySpark transformations for cleaning, aggregation and customer spend summaries, stored as Delta Lake tables.",
       "Documented the practice work as three public projects on GitHub.",
     ],
     tools: ["Python", "SQL", "PySpark", "Databricks", "Delta Lake", "Tencent WeData"],
-    project: "retail-etl-azure-databricks",
+    project: "retail-etl-databricks",
     logo: "/logos/cp-axtra.png",
   },
 ];

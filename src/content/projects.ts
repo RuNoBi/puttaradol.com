@@ -238,7 +238,7 @@ export const projects: Project[] = [
     stack: ["Python", "Pandas", "scikit-learn", "LightGBM", "XGBoost", "TF-IDF", "Power BI"],
     resumePoints: [
       "Processed 700,000+ Bangkok Traffy Fondue complaint records into a cleaned 150,000-row modelling dataset with SLA and risk features.",
-      "Trained and compared five models (Logistic Regression, Random Forest, XGBoost, LightGBM, HistGradientBoosting).",
+      "Trained and compared four models (Logistic Regression, Random Forest, XGBoost, LightGBM); LightGBM performed best.",
       "Built dashboards for completed and pending complaints with risk scores and human-readable explanations.",
     ],
     metric: { value: "700K+", label: "records processed" },
@@ -251,14 +251,14 @@ export const projects: Project[] = [
       "Cleaned and standardised 700,000+ complaint records, converted timestamps and extracted temporal features.",
       "Prepared a 150,000-row modelling dataset, merged with weather metrics (temperature, humidity, pressure).",
       "Engineered SLA-related and risk features for breach prediction and interpretation.",
-      "Trained and compared Logistic Regression, Random Forest, XGBoost, LightGBM and HistGradientBoosting, with class-imbalance control and calibration.",
+      "Trained and compared Logistic Regression, Random Forest, XGBoost and LightGBM, with class weights to handle the rare breach cases.",
       "Built a rule-based reasoning layer: TF-IDF risk n-grams from complaint text feed a readable explanation, a numeric risk score and a low / medium / high level.",
       "Developed interactive dashboards for completed and pending complaints with risk scores, levels and human-readable explanations.",
     ],
     results: [
       { value: "700K+", label: "Complaint records processed" },
       { value: "150K", label: "Rows in the modelling dataset" },
-      { value: "5", label: "Models trained and compared" },
+      { value: "4", label: "Models trained and compared" },
     ],
     architecture: [
       {
@@ -275,7 +275,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "retail-etl-azure-databricks",
+    slug: "retail-etl-databricks",
     title: "Retail ETL on Databricks",
     short: "A cloud ETL pipeline: Databricks Job orchestration, PySpark transforms, Delta Lake output.",
     kind: "Cloud ETL",

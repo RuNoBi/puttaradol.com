@@ -237,13 +237,13 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Models",
-        title: "Five models, compared fairly.",
-        body: "Trained with class-imbalance control and calibrated probabilities, so risk scores can be read as real likelihoods.",
+        title: "Four models, compared fairly.",
+        body: "Each model is trained with class weights, so the rare breach cases are not drowned out. LightGBM performed best.",
         visual: {
           type: "converge",
           title: "Model comparison",
-          inputs: ["Logistic Regression", "Random Forest", "XGBoost", "LightGBM", "HistGradientBoosting"],
-          output: { name: "Breach probability", note: "calibrated" },
+          inputs: ["Logistic Regression", "Random Forest", "XGBoost", "LightGBM"],
+          output: { name: "Breach probability", note: "LightGBM best" },
         },
       },
       {
@@ -289,7 +289,7 @@ export const stories: Record<string, Story> = {
     ],
   },
 
-  "retail-etl-azure-databricks": {
+  "retail-etl-databricks": {
     cover: 2,
     slides: [
       {
