@@ -16,7 +16,7 @@ export const profile = {
    */
   availability: {
     open: true as boolean,
-    label: "Data Engineering co-op",
+    label: "Data & Analytics Engineering co-op",
     period: "May – Jul 2027",
     detail: "Year 4, Term 1 · Bangkok · on-site or hybrid",
   },

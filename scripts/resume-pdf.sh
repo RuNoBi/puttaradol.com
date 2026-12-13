@@ -28,7 +28,7 @@ done
 
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --user-data-dir="$PROFILE_DIR" --no-first-run \
-  --virtual-time-budget=4000 \
+  --timeout=8000 \
   --print-to-pdf="public/resume.pdf" "http://localhost:$PORT/resume" 2>/dev/null
 
 echo "Wrote public/resume.pdf"
