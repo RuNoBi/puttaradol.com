@@ -83,7 +83,7 @@ export const pipeline = [
     id: "ingest",
     title: "Ingest",
     text: "Pull data out of the systems that own it — legacy databases, files, APIs — without breaking them.",
-    tools: ["Airbyte", "Azure Data Factory", "MS SQL Server"],
+    tools: ["Airbyte", "MS SQL Server"],
   },
   {
     id: "store",

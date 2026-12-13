@@ -310,8 +310,8 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Pipeline",
-        title: "Data Factory runs it. Databricks does the work.",
-        body: "Azure Data Factory orchestrates a Databricks job that transforms the data with PySpark and writes Delta tables.",
+        title: "Three notebooks, one Databricks Job.",
+        body: "A Databricks Job runs the Extract, Transform and Load notebooks in order: PySpark does the work and writes Delta tables.",
         visual: {
           type: "flow",
           title: "Architecture",
@@ -320,7 +320,7 @@ export const stories: Record<string, Story> = {
             { name: "Databricks", note: "PySpark" },
             { name: "Delta Lake", note: "tables" },
           ],
-          orchestrator: { name: "Azure Data Factory", note: "orchestrates the job" },
+          orchestrator: { name: "Databricks Job", note: "Extract → Transform → Load" },
         },
       },
       {

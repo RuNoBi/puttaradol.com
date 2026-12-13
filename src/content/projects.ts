@@ -276,21 +276,21 @@ export const projects: Project[] = [
   },
   {
     slug: "retail-etl-azure-databricks",
-    title: "Retail ETL on Azure & Databricks",
-    short: "A cloud ETL pipeline: Azure Data Factory orchestration, PySpark transforms, Delta Lake output.",
+    title: "Retail ETL on Databricks",
+    short: "A cloud ETL pipeline: Databricks Job orchestration, PySpark transforms, Delta Lake output.",
     kind: "Cloud ETL",
     context: "CP Axtra · Practice project",
     period: "Jul 2025",
     role: "Data Engineer Intern",
-    stack: ["Azure Data Factory", "Databricks", "PySpark", "Delta Lake", "SQL", "Git"],
-    metric: { value: "ADF → Delta", label: "end-to-end ETL" },
+    stack: ["Databricks", "PySpark", "Delta Lake", "SQL", "Git"],
+    metric: { value: "CSV → Delta", label: "end-to-end ETL" },
     repo: "https://github.com/RuNoBi/retail-etl-azure-databricks",
     overview:
-      "A hands-on project exploring cloud ETL with Azure Data Factory for orchestration and Databricks for processing, using the public Online Retail II dataset.",
+      "A hands-on project exploring cloud ETL on Databricks, with Extract, Transform and Load notebooks chained in a Databricks Job, using the public Online Retail II dataset.",
     problem:
       "Raw retail transactions arrive messy — missing customers, no totals, timestamps that need splitting — and aren't ready for analysis.",
     built: [
-      "Built an ETL pipeline with Azure Data Factory orchestrating Databricks jobs.",
+      "Built an ETL pipeline as three Databricks notebooks (Extract → Transform → Load) chained in a Databricks Job.",
       "Used PySpark to clean nulls, derive TotalAmount and extract dates from raw transaction data.",
       "Aggregated per customer to total spend and invoice count.",
       "Stored the results as Delta tables for downstream analysis.",
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     ],
     architecture: [
       { label: "Source", nodes: [{ name: "Online Retail II", note: "CSV" }] },
-      { label: "Orchestrate", nodes: [{ name: "Azure Data Factory" }] },
+      { label: "Orchestrate", nodes: [{ name: "Databricks Job", note: "3 tasks" }] },
       { label: "Transform", nodes: [{ name: "Databricks", note: "PySpark" }] },
       { label: "Load", nodes: [{ name: "Delta Lake", note: "customer summary" }] },
     ],

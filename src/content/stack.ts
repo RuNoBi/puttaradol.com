@@ -24,7 +24,6 @@ export const stack: { name: string; category: Category; usedIn: string[]; learni
   { name: "Apache Airflow", category: "Ingestion & orchestration", usedIn: ["UBE Group", "Tickstream"] },
   { name: "Apache Kafka", category: "Ingestion & orchestration", usedIn: ["Tickstream"], learning: true },
   { name: "Airbyte", category: "Ingestion & orchestration", usedIn: ["UBE Group"] },
-  { name: "Azure Data Factory", category: "Ingestion & orchestration", usedIn: ["CP Axtra", "Retail ETL"] },
 
   { name: "PostgreSQL", category: "Storage & platforms", usedIn: ["UBE Group"] },
   { name: "BigQuery", category: "Storage & platforms", usedIn: ["Tickstream"] },
