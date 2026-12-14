@@ -298,7 +298,7 @@ export const projects: Project[] = [
       "Practised modular pipeline development with Git-based version control.",
     ],
     results: [
-      { value: "4 steps", label: "Extract → transform → aggregate → load" },
+      { value: "3 tasks", label: "Extract → Transform → Load in one Databricks Job" },
       { value: "Delta Lake", label: "Analysis-ready customer summary table" },
     ],
     architecture: [
@@ -326,9 +326,9 @@ export const projects: Project[] = [
     built: [
       "Created Delta tables from raw customer, order, item and payment CSVs.",
       "Used PySpark and SQL to analyse customer distribution by state, order patterns and spending.",
-      "Calculated per-customer order count, total spend and average order value.",
+      "Calculated per-customer order count, total spend and average item price.",
       "Built spend-based customer segments: VIP (> 1,000), Loyal (> 500) and Normal.",
-      "Visualised spending distribution, segments and average order value.",
+      "Visualised the spread of spend, order count and average item price, plus the segment split.",
     ],
     results: [
       { value: "5 notebooks", label: "Load → analyse → visualise → segment" },
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     architecture: [
       { label: "Source", nodes: [{ name: "Olist dataset", note: "orders · payments" }] },
       { label: "Load", nodes: [{ name: "Delta tables", note: "Databricks" }] },
-      { label: "Analyse", nodes: [{ name: "PySpark + SQL", note: "state · spend · AOV" }] },
+      { label: "Analyse", nodes: [{ name: "PySpark + SQL", note: "state · spend · orders" }] },
       { label: "Segment", nodes: [{ name: "VIP / Loyal / Normal" }] },
     ],
   },
