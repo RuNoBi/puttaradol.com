@@ -101,7 +101,7 @@ const BTC_MONTHLY: [number, number, number, number][] = [
 
 export const stories: Record<string, Story> = {
   "ube-elt-platform": {
-    cover: 6,
+    cover: 7,
     slides: [
       {
         label: "Problem",
@@ -118,16 +118,16 @@ export const stories: Record<string, Story> = {
       {
         label: "Idea",
         title: "Move the data once. Serve it fast.",
-        body: "An automated ELT pipeline copies legacy data into a PostgreSQL warehouse, models it with dbt and serves clean data marts. Airflow runs every step on schedule.",
+        body: "Airbyte copies the source data into a PostgreSQL warehouse, dbt rebuilds the reporting logic as tested models, and the finished marts are served to a data catalog and back to SQL Server. Airflow runs every step on schedule.",
         visual: {
           type: "flow",
           title: "Architecture",
           nodes: [
-            { name: "MS SQL Server", note: "legacy source" },
+            { name: "Sources", note: "SAP · CRM · MSSQL" },
             { name: "Airbyte", note: "ingest" },
             { name: "PostgreSQL", note: "warehouse" },
-            { name: "dbt", note: "staging → marts" },
-            { name: "Data marts", note: "serve" },
+            { name: "dbt", note: "bronze → gold" },
+            { name: "Gold marts", note: "serve" },
           ],
           orchestrator: { name: "Apache Airflow", note: "schedules and watches every step" },
         },
@@ -135,41 +135,56 @@ export const stories: Record<string, Story> = {
       {
         label: "Ingestion",
         title: "Files and tables, one way in.",
-        body: "I built ingestion pipelines for two kinds of source — exported TXT reports and tables in the legacy SQL Server. Both land in the warehouse the same way, so adding the next source is routine.",
+        body: "Three kinds of source come in through Airbyte: SAP reports exported as TXT files, CRM tables and the legacy SQL Server. The TXT exports reload every two hours, and a run is skipped when the export is empty.",
         visual: {
           type: "converge",
           title: "Data ingestion",
-          inputs: ["Sales report · TXT export", "Profit report · SQL Server", "Next source · same pattern"],
-          output: { name: "Warehouse", note: "raw layer, ready for dbt" },
+          inputs: ["SAP reports · TXT export", "CRM · sales orders", "Legacy SQL Server · billing"],
+          output: { name: "Warehouse", note: "bronze layer, ready for dbt" },
+        },
+      },
+      {
+        label: "Rebuild",
+        title: "Nested views, rebuilt as tested models.",
+        body: "I rebuilt the legacy view chains step by step as dbt models, ending in two gold marts for sales orders and billing profit. At each step I compared row counts and sample keys with the old system, and checked profit figures against the existing Power BI report.",
+        visual: {
+          type: "flow",
+          title: "dbt · 47 models",
+          nodes: [
+            { name: "Staging", note: "16 models · clean + rename" },
+            { name: "Intermediate", note: "29 models · the legacy views" },
+            { name: "Gold marts", note: "2 · sales orders · profit" },
+          ],
+          orchestrator: { name: "Parity checks", note: "row counts and keys vs the legacy system" },
         },
       },
       {
         label: "Monitoring",
         title: "Problems show up before the report breaks.",
-        body: "A central dashboard tracks every pipeline. Data-quality checks raise an alert the moment a load looks wrong — it caught real issues during the internship.",
+        body: "Airflow runs four pipelines, from sales orders every two hours to billing profit every morning, and dbt tests run after every build. When a task fails, the team gets an email with the failing step and its log. It caught real issues during the internship.",
         visual: {
           type: "monitor",
           title: "Pipeline health",
           pipelines: [
-            { name: "Sales report · TXT", status: "ok" },
-            { name: "Profit report · SQL Server", status: "ok" },
-            { name: "dbt models", status: "run" },
-            { name: "Data-quality checks", status: "fail" },
+            { name: "Sales orders · every 2 h", status: "ok" },
+            { name: "Billing profit · daily", status: "ok" },
+            { name: "dbt build", status: "run" },
+            { name: "dbt tests", status: "fail" },
           ],
-          alert: { title: "Alert sent", body: "Data-quality check failed on the latest load." },
+          alert: { title: "Alert sent", body: "A dbt test failed. Log attached." },
         },
       },
       {
         label: "Self-service",
         title: "Search, preview, download. No ticket needed.",
-        body: "Business users find a data mart, preview it in the browser, then download it or pull it by API — without waiting on IT.",
+        body: "Each gold mart is published to a CKAN data catalog with a data dictionary. Users find it, preview it in the browser, then download a CSV or pull it by API. The marts are also written back to SQL Server, so existing Power BI reports keep working.",
         visual: {
           type: "catalog",
           title: "Data marts",
           query: "sales",
           datasets: [
-            { name: "Sales report mart", meta: "CSV · API" },
-            { name: "Profit report mart", meta: "CSV · API" },
+            { name: "Sales order mart", meta: "CSV · API" },
+            { name: "Billing profit mart", meta: "CSV · API" },
           ],
           columns: ["month", "product", "region", "amount"],
         },
@@ -177,12 +192,12 @@ export const stories: Record<string, Story> = {
       {
         label: "Chatbot",
         title: "Or just ask.",
-        body: "A chatbot on top of the marts answers questions in plain language, so people get numbers without writing SQL.",
+        body: "A chatbot in the catalog answers questions in Thai or English. A vector search over each mart's metadata finds the right mart, then the question becomes a checked SQL query on the published data. Every number in the answer comes from that result.",
         visual: {
           type: "chat",
           title: "Data assistant",
           question: "Which product line sold the most last month?",
-          answer: "Here's last month's sales by product line, from the sales mart. Want it as a CSV?",
+          answer: "Here's last month's sales by product line, from the sales order mart. Want it as a CSV?",
         },
       },
       {
