@@ -47,7 +47,7 @@ export const projects: Project[] = [
     context: "UBE Group (Thailand) · Internship",
     period: "May – Jul 2026",
     role: "Data Engineer Intern",
-    stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Gemini API", "pgvector", "Docker"],
+    stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Gemini API", "Docker"],
     metric: { value: "10 min → 3 s", label: "data retrieval" },
     repo: "https://github.com/RuNoBi/elt-infra-bootstrap",
     repoNote:

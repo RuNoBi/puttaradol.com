@@ -13,7 +13,7 @@ export type Category = (typeof categories)[number];
 
 /** `learning: true` = only tried in a learning project; shown on the site (with where), left off the résumé's skills list. */
 export const stack: { name: string; category: Category; usedIn: string[]; learning?: boolean; /** Longer label for the résumé, with the plain-words term recruiters search for. */ resumeName?: string }[] = [
-  { name: "Python", category: "Languages", usedIn: ["Tickstream", "CP Axtra", "Breach Predictor"] },
+  { name: "Python", category: "Languages", usedIn: ["UBE Group", "Tickstream", "CP Axtra", "Breach Predictor"] },
   { name: "SQL", category: "Languages", usedIn: ["UBE Group", "Tickstream", "CP Axtra", "Olist Analytics"] },
 
   { name: "dbt", resumeName: "dbt (data modeling)", category: "Processing", usedIn: ["UBE Group", "Tickstream"] },
