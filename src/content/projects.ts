@@ -48,14 +48,14 @@ export const projects: Project[] = [
     period: "May – Jul 2026",
     role: "Data Engineer Intern",
     stack: ["MS SQL Server", "Airbyte", "PostgreSQL", "dbt", "Apache Airflow", "CKAN", "Gemini API", "Docker"],
-    metric: { value: "10 min → 3 s", label: "data retrieval" },
+    metric: { value: "5–10 min → 3 s", label: "data retrieval" },
     repo: "https://github.com/RuNoBi/elt-infra-bootstrap",
     repoNote:
       "The public repository contains only the infrastructure and setup layer. Business logic, production pipelines, company data, credentials and internal configuration are intentionally excluded for confidentiality.",
     overview:
       "An ELT platform that moves data from SAP report exports, CRM and a legacy Microsoft SQL Server into a PostgreSQL warehouse, rebuilds the legacy reporting logic as tested dbt models, and serves the results as self-service data marts in a data catalog, with a chatbot for plain-language questions.",
     problem:
-      "Reports were built on a legacy SQL Server from views stacked five or more layers deep. A single retrieval could take around ten minutes, queries slowed the system in business hours, and every data request had to go through IT.",
+      "Reports were built on a legacy SQL Server from views stacked five or more layers deep. A single retrieval could take five to ten minutes, queries slowed the system in business hours, and every data request had to go through IT.",
     built: [
       "Built ELT pipelines with Airbyte that load SAP report exports (TXT), CRM tables and legacy SQL Server tables into a PostgreSQL warehouse with bronze, silver and gold layers.",
       "Rebuilt the legacy view chains as 47 dbt models (staging → intermediate → two gold marts, for sales orders and billing profit), checking row counts and sample keys against the old system at each step.",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
       "Tagged releases, with a hand-off handbook, deploy checklist and rollback steps for the team that runs it next.",
     ],
     results: [
-      { value: "~10 min → 0.1–3 s", label: "Data retrieval time after the redesign" },
+      { value: "5–10 min → 0.1–3 s", label: "Data retrieval time after the redesign" },
       { value: "47 dbt models", label: "Legacy view logic rebuilt and checked against the old system" },
       { value: "4 pipelines", label: "Scheduled in Airflow, with tests and email alerts" },
     ],

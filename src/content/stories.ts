@@ -105,13 +105,13 @@ export const stories: Record<string, Story> = {
     slides: [
       {
         label: "Problem",
-        title: "One report took over ten minutes.",
+        title: "One report took five to ten minutes.",
         body: "Company data lived in a legacy MS SQL Server behind five or more layers of nested views. Queries stalled the system in business hours, and every data request had to go through IT.",
         visual: {
           type: "slow",
           title: "Legacy query",
           layers: ["View layer 5", "View layer 4", "View layer 3", "View layer 2", "Legacy tables"],
-          wait: "10+ min",
+          wait: "5–10 min",
           note: "per retrieval",
         },
       },
@@ -202,16 +202,16 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Result",
-        title: "From ten minutes to a few seconds.",
-        body: "Data retrieval dropped from ~10 minutes to 0.1–3 seconds, with fully automated pipelines and alerts.",
+        title: "From minutes to a few seconds.",
+        body: "Data retrieval dropped from 5–10 minutes to 0.1–3 seconds, with fully automated pipelines and alerts.",
         visual: {
           type: "compare",
           title: "Data retrieval time",
           rows: [
-            { label: "Before · nested views", value: "~10 min", size: 1 },
+            { label: "Before · nested views", value: "5–10 min", size: 1 },
             { label: "After · warehouse + marts", value: "0.1–3 s", size: 0.02, good: true },
           ],
-          headline: { value: "0.1–3 s", label: "data retrieval, down from ~10 min" },
+          headline: { value: "0.1–3 s", label: "data retrieval, down from 5–10 min" },
         },
       },
     ],

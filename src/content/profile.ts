@@ -63,7 +63,7 @@ export const glance = [
   },
   {
     label: "Proof",
-    value: "~10 min → 0.1–3 s",
+    value: "5–10 min → 0.1–3 s",
     detail: "Data retrieval time at UBE, after the new warehouse and marts",
     accent: true,
   },
@@ -73,7 +73,7 @@ export const glance = [
 export const stats = [
   { key: "internships", value: "2", label: "Internships", detail: "UBE Group · CP Axtra" },
   { key: "records_processed", value: "700K+", label: "Complaint records processed", detail: "City Issue Breach Predictor" },
-  { key: "query_latency", value: "0.1–3 s", label: "Data retrieval, down from ~10 minutes", detail: "UBE warehouse & marts" },
+  { key: "query_latency", value: "0.1–3 s", label: "Data retrieval, down from 5–10 minutes", detail: "UBE warehouse & marts" },
   { key: "models_compared", value: "4", label: "ML models trained & compared", detail: "SLA breach prediction" },
 ] as const;
 

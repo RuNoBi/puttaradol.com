@@ -26,7 +26,7 @@ export const experience: Role[] = [
       "Built ingestion and transformation workflows with Airbyte, PostgreSQL, dbt and Apache Airflow, with Microsoft SQL Server as the legacy source.",
       "Implemented automated orchestration, pipeline monitoring and failure alerts to improve reliability and reduce manual intervention.",
       "Developed self-service data marts that let users search, preview, download and access data through APIs, plus an LLM-powered RAG chatbot (Gemini API + vector database) that answers plain-language questions using warehouse data.",
-      "Improved data retrieval from about 10 minutes to 0.1–3 seconds through the redesigned architecture.",
+      "Improved data retrieval from 5–10 minutes to 0.1–3 seconds through the redesigned architecture.",
     ],
     tools: ["SQL", "Airbyte", "PostgreSQL", "dbt", "Airflow", "MS SQL Server", "Docker"],
     project: "ube-elt-platform",
