@@ -208,7 +208,7 @@ export const stories: Record<string, Story> = {
       {
         label: "Problem",
         title: "Which complaints will miss their deadline?",
-        body: "Bangkok's Traffy Fondue receives hundreds of thousands of citizen reports a year, from road repairs to public safety. There was no data-driven way to spot the ones likely to breach their SLA.",
+        body: "Bangkok's Traffy Fondue receives hundreds of thousands of citizen reports a year, from road repairs to public safety. The open data has no SLA target, and no data-driven way to spot the reports likely to run late.",
         visual: {
           type: "queue",
           title: "Incoming reports",
@@ -222,34 +222,34 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Data",
-        title: "700K records in. A clean modelling set out.",
-        body: "I cleaned and standardised 700,000+ complaints, extracted time features and merged in weather data to build a 150,000-row modelling dataset.",
+        title: "787K records in. A labelled modelling set out.",
+        body: "I kept Bangkok reports from 2024 onwards, cleaned them and sampled 150K rows. With no official SLA, I set one per category from past resolution times, then labelled the closed cases and kept the open ones for scoring.",
         visual: {
           type: "funnel",
           title: "Data preparation",
           steps: [
-            { value: "700K+", label: "raw complaint records", size: 1 },
-            { value: "Cleaned", label: "timestamps · categories · time features", size: 0.72 },
-            { value: "+ Weather", label: "temperature · humidity · pressure", size: 0.52 },
-            { value: "150K", label: "rows in the modelling set", size: 0.34 },
+            { value: "787K", label: "raw complaint records", size: 1 },
+            { value: "320K", label: "Bangkok · 2024 onwards · cleaned", size: 0.72 },
+            { value: "150K", label: "sampled · + monthly weather", size: 0.52 },
+            { value: "111K", label: "closed, SLA-labelled · 39K open", size: 0.34 },
           ],
         },
       },
       {
         label: "Models",
         title: "Four models, compared fairly.",
-        body: "Each model is trained with class weights, so the rare breach cases are not drowned out. LightGBM performed best.",
+        body: "About 1 in 4 closed cases breach, so each model uses class weights to keep that minority from being drowned out. LightGBM scored best on held-out data, just ahead of Random Forest.",
         visual: {
           type: "converge",
           title: "Model comparison",
           inputs: ["Logistic Regression", "Random Forest", "XGBoost", "LightGBM"],
-          output: { name: "Breach probability", note: "LightGBM best" },
+          output: { name: "Breach probability", note: "LightGBM · AUC 0.75" },
         },
       },
       {
         label: "Explain",
         title: "Every score comes with a reason.",
-        body: "A rule layer reads risky phrases in the complaint text (TF-IDF n-grams) and turns them into a risk level and a plain-language explanation.",
+        body: "A rule layer combines TF-IDF character patterns from the Thai complaint text with urgency, category, time and weather rules, then turns them into a risk level and a plain-language reason.",
         visual: {
           type: "explain",
           title: "Risk explanation",
@@ -262,7 +262,7 @@ export const stories: Record<string, Story> = {
       {
         label: "Dashboard",
         title: "Work the riskiest cases first.",
-        body: "Interactive dashboards list completed and pending complaints with their risk score, level and explanation.",
+        body: "Power BI dashboards score the 38.8K open cases, each with its risk level and reason, next to district maps and breach rates.",
         visual: {
           type: "board",
           title: "Breach risk dashboard",
