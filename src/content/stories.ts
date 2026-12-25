@@ -477,8 +477,8 @@ export const stories: Record<string, Story> = {
       },
       {
         label: "Streaming",
-        title: "Every trade, about 50 ms later.",
-        body: "Trades stream through Kafka, keyed by market so each stays in order. The first run drifted eight seconds behind — measuring each stage traced it to compression blocking the event loop. Now the median is ~50 ms.",
+        title: "Every trade, received about 50 ms later.",
+        body: "Trades stream through Kafka, keyed by market so each stays in order. The first run drifted eight seconds behind — measuring each stage traced it to compression blocking the event loop. Now trades are received ~50 ms after they happen (median) and written to the lake every minute.",
         visual: {
           type: "stream",
           title: "trades.raw · live",
@@ -494,7 +494,7 @@ export const stories: Record<string, Story> = {
             { name: "Kafka", note: "6 partitions" },
             { name: "Sink", note: "Parquet" },
           ],
-          latency: { value: "~50 ms", label: "median, exchange → lake buffer" },
+          latency: { value: "~50 ms", label: "median, exchange → ingest" },
         },
       },
       {
